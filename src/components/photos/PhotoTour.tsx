@@ -2,11 +2,22 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import type { Room } from "@/data/property-photos";
 import { PhotoViewer } from "../PhotoViewer";
 
 /** Airbnb-style photo tour: room thumbnails, then each room's photos; any photo opens the viewer. */
-export function PhotoTour({ rooms, idPrefix }: { rooms: Room[]; idPrefix: string }) {
+export function PhotoTour({
+  rooms,
+  idPrefix,
+  guides = {},
+}: {
+  rooms: Room[];
+  idPrefix: string;
+  /** Room id → "how to use" link into the guide. */
+  guides?: Record<string, { label: string; href: string }>;
+}) {
   const all = rooms.flatMap((r) => r.photos);
   const [viewer, setViewer] = useState<number | null>(null);
   /** Index of each room's first photo in the flattened list (for the viewer). */
@@ -46,6 +57,14 @@ export function PhotoTour({ rooms, idPrefix }: { rooms: Room[]; idPrefix: string
                 {r.title}
               </h2>
               {r.caption && <p className="mt-1 text-[15px] text-muted">{r.caption}</p>}
+              {guides[r.id] && (
+                <Link
+                  href={guides[r.id].href}
+                  className="mt-3 inline-flex items-center gap-1 text-[15px] font-semibold underline underline-offset-4"
+                >
+                  {guides[r.id].label} <ChevronRight className="size-4" aria-hidden />
+                </Link>
+              )}
             </div>
             <div className="columns-1 gap-2 sm:columns-2">
               {r.photos.map((p, i) => (

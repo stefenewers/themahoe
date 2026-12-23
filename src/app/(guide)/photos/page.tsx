@@ -8,10 +8,15 @@ import { Footer } from "@/components/Footer";
 import { container } from "@/components/ui";
 import { property, units, type Unit } from "@/config/property";
 import { rooms } from "@/data/property-photos";
+import { roomGuides } from "@/config/home";
+import { topicHrefByTitle } from "@/lib/guidebook";
 
 export const metadata: Metadata = { title: "Photo tour" };
 
 export default function PhotosPage() {
+  const guides = Object.fromEntries(
+    Object.entries(roomGuides).map(([room, g]) => [room, { label: g.label, href: topicHrefByTitle(g.topic) }]),
+  );
   return (
     <PageTransition>
       <PageHeader title="Photo tour" backHref="/" share={`Photo tour · ${property.name}`} />
@@ -23,7 +28,7 @@ export default function PhotosPage() {
             <p className="mt-1.5 text-[16px] text-muted">
               {property.name} · {units[u].facts.join(" · ")}
             </p>
-            <PhotoTour rooms={rooms(u)} idPrefix={`${u}-room`} />
+            <PhotoTour rooms={rooms(u)} idPrefix={`${u}-room`} guides={guides} />
           </UnitOnly>
         ))}
       </div>

@@ -180,3 +180,29 @@ export function stripPlaceFacts(html: string) {
 export function topicUnit(topic: Topic): "1br" | "2br" | null {
   return /booked the one-bedroom/i.test(topic.title) ? "1br" : null;
 }
+
+/** Href of a topic by exact title; fails the build if the title no longer exists. */
+export function topicHrefByTitle(title: string): string {
+  const ref = findTopicByTitle(title);
+  if (!ref) throw new Error(`Guide topic not found: "${title}" (see src/config/home.ts)`);
+  return ref.href;
+}
+
+export interface Faq {
+  n: number;
+  question: string;
+  /** Answer HTML, tokens not yet resolved. */
+  answer: string;
+}
+
+/** The numbered questions of an FAQ topic ("<p><strong>N. Question?</strong><br>Answer</p>"). */
+export function getFaqs(title: string): { href: string; faqs: Faq[] } {
+  const ref = findTopicByTitle(title);
+  if (!ref) throw new Error(`FAQ topic not found: "${title}"`);
+  const faqs = [...(ref.topic.html ?? "").matchAll(/<p><strong>(\d+)\.\s*([^<]+)<\/strong><br\s*\/?>([\s\S]*?)<\/p>/g)].map((m) => ({
+    n: Number(m[1]),
+    question: m[2].trim(),
+    answer: m[3].trim(),
+  }));
+  return { href: ref.href, faqs };
+}

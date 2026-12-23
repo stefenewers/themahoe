@@ -15,6 +15,7 @@ import {
   StayCard,
   WifiCard,
 } from "@/components/home/Sections";
+import { ApartmentShortcuts, QuickAnswers } from "@/components/home/QuickAccess";
 import { CoverCard, PlaceCard, type PlaceCardData } from "@/components/guide/Cards";
 import { ShareButton } from "@/components/ShareButton";
 import { Footer } from "@/components/Footer";
@@ -95,21 +96,30 @@ export default function HomePage() {
           <div className="min-w-0">
             <Divider />
             <Hosts />
-            <Divider />
-            <Highlights />
-            <div className="mt-8">
-              <BeforeYouTravel href={welcomeRef?.href ?? arrivalHref} />
-            </div>
 
             <div className="mt-8 lg:hidden">
               <StayCard guideHref={arrivalHref} />
             </div>
-
+            <div className="mt-8">
+              <BeforeYouTravel href={welcomeRef?.href ?? arrivalHref} />
+            </div>
             <div className="mt-8">{wifiRef && <WifiCard detailsHref={wifiRef.href} />}</div>
 
             <Divider />
+            <section aria-labelledby="apartment-h">
+              <SectionHeading id="apartment-h" title="In the apartment" subtitle="How everything works, one tap away" />
+              <ApartmentShortcuts />
+            </section>
+
+            <Divider />
+            <section aria-labelledby="faq-h">
+              <SectionHeading id="faq-h" title="Quick answers" subtitle="What guests ask us most" />
+              <QuickAnswers />
+            </section>
+
+            <Divider />
             <section aria-labelledby="guide-h">
-              <SectionHeading title="Your guide" subtitle="Everything for a smooth stay, in one place" href="/info" />
+              <SectionHeading id="guide-h" title="Your guide" subtitle="Everything for a smooth stay, in one place" href="/info" />
               <div className="-mx-6 md:-mx-10 lg:mx-0">
                 <ul className="rail lg:grid lg:grid-cols-3 lg:gap-x-5 lg:gap-y-7 lg:overflow-visible lg:px-0">
                   {categories.slice(0, 9).map((c) => (
@@ -131,7 +141,10 @@ export default function HomePage() {
             <Divider />
             <section>
               <SectionHeading title="What this place offers" />
-              <Amenities href={aboutCat ? categoryHref(aboutCat) : "/info"} />
+              <Highlights />
+              <div className="mt-8">
+                <Amenities href={aboutCat ? categoryHref(aboutCat) : "/info"} />
+              </div>
             </section>
           </div>
 

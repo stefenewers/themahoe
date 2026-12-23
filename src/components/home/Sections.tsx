@@ -24,14 +24,30 @@ import {
 } from "lucide-react";
 import { directionsUrl, property } from "@/config/property";
 import { wifiCredentials, wifiGated } from "@/lib/tokens";
+import { amenityTopics } from "@/config/home";
+import { topicHrefByTitle } from "@/lib/guidebook";
 import { CopyButton } from "../CopyButton";
 import { btn, card, sectionTitle } from "../ui";
 
-export function SectionHeading({ title, subtitle, href, linkLabel = "Show all" }: { title: string; subtitle?: string; href?: string; linkLabel?: string }) {
+export function SectionHeading({
+  id,
+  title,
+  subtitle,
+  href,
+  linkLabel = "Show all",
+}: {
+  id?: string;
+  title: string;
+  subtitle?: string;
+  href?: string;
+  linkLabel?: string;
+}) {
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <div>
-        <h2 className={sectionTitle}>{title}</h2>
+        <h2 id={id} className={sectionTitle}>
+          {title}
+        </h2>
         {subtitle && <p className="mt-1 text-[15px] text-muted">{subtitle}</p>}
       </div>
       {href && (
@@ -209,12 +225,27 @@ export function Amenities({ href }: { href: string }) {
   return (
     <>
       <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-        {amenities.map(({ icon: Icon, label }) => (
-          <li key={label} className="flex items-center gap-4 text-[16px]">
-            <Icon className="size-6 shrink-0" strokeWidth={1.4} aria-hidden />
-            {label}
-          </li>
-        ))}
+        {amenities.map(({ icon: Icon, label }) => {
+          const topic = amenityTopics[label];
+          const inner = (
+            <>
+              <Icon className="size-6 shrink-0" strokeWidth={1.4} aria-hidden />
+              <span className="flex-1">{label}</span>
+              {topic && <ChevronRight className="size-4 shrink-0 text-faint" aria-hidden />}
+            </>
+          );
+          return (
+            <li key={label}>
+              {topic ? (
+                <Link href={topicHrefByTitle(topic)} className="group flex items-center gap-4 text-[16px] hover:underline hover:underline-offset-4">
+                  {inner}
+                </Link>
+              ) : (
+                <span className="flex items-center gap-4 text-[16px]">{inner}</span>
+              )}
+            </li>
+          );
+        })}
       </ul>
       <Link href={href} className={`${btn.secondary} mt-6`}>
         Everything about the apartment
