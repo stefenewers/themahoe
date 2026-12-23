@@ -29,6 +29,9 @@ import {
 } from "@/lib/guidebook";
 import { resolveHtml } from "@/lib/tokens";
 
+/** Put `<!--videos-->` in a topic's HTML to show its videos there instead of at the top. */
+const VIDEO_SPOT = "<!--videos-->";
+
 export function generateStaticParams() {
   return getCategories().flatMap((c) => c.subcategories.map((s) => ({ category: c.slug, sub: s.slug })));
 }
@@ -162,14 +165,29 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
                   <PhotoFrame image={t.photo} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 700px, 100vw" priority={i === 0} />
                 </div>
               )}
-              {t.videos?.length ? <TopicVideos videos={t.videos} /> : null}
+              {t.videos?.length && !t.html?.includes(VIDEO_SPOT) ? <TopicVideos videos={t.videos} /> : null}
               {t.dynamic === "weather" && <WeatherWidget />}
               {/\{\{\s*WIFI_PASSWORD\s*\}\}/.test(t.html ?? "") && (
                 <div className="mb-6">
                   <WifiCard />
                 </div>
               )}
-              {t.html && <TopicBody html={rewritePlaceLinks(resolveHtml(t.html))} />}
+              {t.html &&
+                (t.videos?.length && t.html.includes(VIDEO_SPOT) ? (
+                  // Videos placed mid-topic, e.g. right under the hot water steps.
+                  t.html.split(VIDEO_SPOT).map((part, j) => (
+                    <div key={j}>
+                      {j > 0 && (
+                        <div className="mt-6">
+                          <TopicVideos videos={t.videos!} />
+                        </div>
+                      )}
+                      <TopicBody html={rewritePlaceLinks(resolveHtml(part))} />
+                    </div>
+                  ))
+                ) : (
+                  <TopicBody html={rewritePlaceLinks(resolveHtml(t.html))} />
+                ))}
               {t.place && (
                 <div className="mt-5">
                   <PlaceActions topicId={t.id} place={t.place} />

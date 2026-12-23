@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         destination: "/info/about-the-accommodation/appliance-instructions-information#topic-2891406",
         permanent: false,
       },
+      {
+        source: "/qr/hot-water", // water heater / bathrooms: "No hot water? Try this first"
+        destination: "/info/about-the-accommodation/appliance-instructions-information#hot-water",
+        permanent: false,
+      },
     ];
   },
   /**
