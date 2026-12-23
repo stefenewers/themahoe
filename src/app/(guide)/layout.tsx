@@ -1,9 +1,11 @@
-import { TabBar } from "@/components/TabBar";
+import { TabBar } from "@/components/nav/TabBar";
+import { TopNav } from "@/components/nav/TopNav";
 
 export default function GuideLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <main className="min-h-dvh pb-[var(--tabbar-total)]">{children}</main>
+      <TopNav />
+      <main className="min-h-dvh pb-[calc(var(--tabbar-total)+8px)] lg:pb-0">{children}</main>
       <TabBar />
     </>
   );

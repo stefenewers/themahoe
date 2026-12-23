@@ -1,8 +1,8 @@
 /**
- * Bottom tab bar. Array-driven so Phase 2 can add e.g. a SERVICES / EXTRAS tab
- * (with `/services` or `/pay/*` routes) by appending one entry here.
+ * Primary navigation: bottom tab bar on phones/tablets, top bar on desktop.
+ * Array-driven, so adding or hiding a section is one entry here.
  */
-export type TabIcon = "home" | "info" | "map" | "search" | "services";
+export type TabIcon = "home" | "guide" | "map" | "extras" | "search";
 
 export interface TabItem {
   label: string;
@@ -14,14 +14,14 @@ export interface TabItem {
 }
 
 export const features = {
-  /** Phase 2: Stripe-powered extras, tipping, housekeeping, catering, rooftop requests. */
-  services: false,
+  /** Guest extras (Phase 2). Shown as a design preview until payments go live. */
+  services: true,
 } as const;
 
 export const tabs: TabItem[] = [
   { label: "Home", href: "/", icon: "home", match: ["/"], enabled: true },
-  { label: "Info", href: "/info", icon: "info", match: ["/info"], enabled: true },
+  { label: "Guide", href: "/info", icon: "guide", match: ["/info", "/photos"], enabled: true },
   { label: "Map", href: "/map", icon: "map", match: ["/map"], enabled: true },
+  { label: "Extras", href: "/services", icon: "extras", match: ["/services", "/pay"], enabled: features.services },
   { label: "Search", href: "/search", icon: "search", match: ["/search"], enabled: true },
-  { label: "Services", href: "/services", icon: "services", match: ["/services", "/pay"], enabled: features.services },
 ];

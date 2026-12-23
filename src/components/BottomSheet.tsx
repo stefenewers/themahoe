@@ -9,22 +9,23 @@ interface Props {
   onClose: () => void;
   title?: string;
   children: React.ReactNode;
-  /** Also center as a dialog on wide screens. */
-  dialogOnDesktop?: boolean;
+  /** Sticky footer (e.g. primary action). */
+  footer?: React.ReactNode;
+  /** Wider dialog on desktop. */
+  size?: "md" | "lg";
 }
 
 const noopSubscribe = () => () => {};
 
-/** Mobile bottom sheet: backdrop tap, Esc, close button or drag-down dismisses. */
-export function BottomSheet({ open, onClose, title, children, dialogOnDesktop = true }: Props) {
+/**
+ * Bottom sheet on phones, centered dialog from 768px.
+ * Dismiss: backdrop tap, Esc, close button, or drag the handle down.
+ */
+export function BottomSheet({ open, onClose, title, children, footer, size = "md" }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ startY: number; dy: number } | null>(null);
   const [dy, setDy] = useState(0);
-  const mounted = useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false,
-  );
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   useEffect(() => {
     if (!open) return;
@@ -54,14 +55,14 @@ export function BottomSheet({ open, onClose, title, children, dialogOnDesktop = 
     const moved = drag.current?.dy ?? 0;
     drag.current = null;
     setDy(0);
-    if (moved > 80) onClose();
+    if (moved > 90) onClose();
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-50 print:hidden" role="presentation">
-      <div className="animate-fade-in absolute inset-0 bg-black/45" onClick={onClose} aria-hidden />
+    <div className="fixed inset-0 z-[1000] print:hidden" role="presentation">
+      <div className="animate-fade-in absolute inset-0 bg-black/40" onClick={onClose} aria-hidden />
       <div
-        className={`absolute inset-x-0 bottom-0 flex justify-center ${dialogOnDesktop ? "md:inset-0 md:items-center md:p-6" : ""}`}
+        className="absolute inset-x-0 bottom-0 flex justify-center md:inset-0 md:items-center md:p-6"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <div
@@ -70,33 +71,32 @@ export function BottomSheet({ open, onClose, title, children, dialogOnDesktop = 
           aria-modal="true"
           aria-label={title}
           tabIndex={-1}
-          className={`animate-sheet-up flex max-h-[85dvh] w-full max-w-[560px] flex-col rounded-t-2xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none ${
-            dialogOnDesktop ? "md:rounded-xl md:pb-0" : ""
+          className={`animate-sheet-up md:animate-pop-in flex max-h-[90dvh] w-full flex-col rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-sheet outline-none md:max-h-[85dvh] md:rounded-[24px] md:pb-0 ${
+            size === "lg" ? "md:max-w-[680px]" : "md:max-w-[520px]"
           }`}
           style={{ transform: dy ? `translateY(${dy}px)` : undefined, transition: dy ? "none" : "transform .2s" }}
         >
           <div
-            className="flex shrink-0 cursor-grab touch-none flex-col items-center pt-2.5 active:cursor-grabbing"
+            className="relative flex shrink-0 cursor-grab touch-none items-center justify-center border-b border-line px-14 pb-4 pt-5 active:cursor-grabbing md:cursor-default md:pt-4"
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
           >
-            <span className="h-1.5 w-10 rounded-full bg-black/15" aria-hidden />
-            <div className="flex w-full items-center justify-between px-5 pb-2 pt-3">
-              <h2 className="text-[17px] font-bold">{title}</h2>
-              <button
-                type="button"
-                onClick={onClose}
-                onPointerDown={(e) => e.stopPropagation()}
-                className="-mr-2 grid size-9 place-items-center rounded-full text-mocha hover:bg-black/5"
-                aria-label="Close"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
+            <span className="absolute left-1/2 top-2 h-1 w-9 -translate-x-1/2 rounded-full bg-line-strong md:hidden" aria-hidden />
+            <button
+              type="button"
+              onClick={onClose}
+              onPointerDown={(e) => e.stopPropagation()}
+              className="pressable absolute left-4 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full hover:bg-surface md:top-[calc(50%)]"
+              aria-label="Close"
+            >
+              <X className="size-[18px]" strokeWidth={2} />
+            </button>
+            <h2 className="truncate text-[16px] font-semibold">{title}</h2>
           </div>
-          <div className="overflow-y-auto overscroll-contain px-5 pb-5">{children}</div>
+          <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5">{children}</div>
+          {footer && <div className="shrink-0 border-t border-line px-6 py-4">{footer}</div>}
         </div>
       </div>
     </div>,

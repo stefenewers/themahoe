@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AppHeader } from "@/components/AppHeader";
 import { MapView, type MapFilter, type MapPin } from "@/components/map/MapView";
+import { shortDistance } from "@/components/guide/Cards";
 import { directionsUrl, property } from "@/config/property";
-import { getGuidebook, getTopicIndex } from "@/lib/guidebook";
-import { resolveText } from "@/lib/tokens";
+import { getGuidebook, getLocalArea, getTopicIndex, placeFacts } from "@/lib/guidebook";
 
 export const metadata: Metadata = { title: "Map" };
-
-function excerpt(text: string, max = 150) {
-  const lines = resolveText(text)
-    .split("\n")
-    .map((l) => l.trim())
-    .filter((l) => l && !/^(location|distance from the apartment|address)\b/i.test(l) && l !== "---");
-  const body = lines.slice(lines[0]?.length < 60 ? 1 : 0).join(" ");
-  return body.length > max ? `${body.slice(0, max).replace(/\s+\S*$/, "")}…` : body;
-}
 
 export default function MapPage() {
   const { map } = getGuidebook();
@@ -24,18 +14,18 @@ export default function MapPage() {
   const pins: MapPin[] = map.markers.flatMap((m) => {
     const ref = index.get(m.topicId);
     if (!ref) return [];
+    const distance = placeFacts(ref.topic).distance;
     return [
       {
         id: m.topicId,
         title: ref.topic.title,
         lat: m.lat,
         lng: m.lng,
-        pinType: m.pinType,
         sub: ref.sub.slug,
         subTitle: ref.sub.title,
         tags: ref.topic.tags,
         photo: ref.topic.photo?.src ?? null,
-        excerpt: excerpt(ref.topic.text),
+        distance: distance ? shortDistance(distance) : null,
         href: ref.href,
         directions: directionsUrl({ lat: m.lat, lng: m.lng, placeId: ref.topic.place?.placeId }),
         hideFor: ref.category.hiddenForSources,
@@ -43,9 +33,8 @@ export default function MapPage() {
     ];
   });
 
-  const localArea = getGuidebook().categories.find((c) => c.icon === "pin");
   const filters: MapFilter[] = [
-    ...(localArea?.subcategories ?? [])
+    ...(getLocalArea()?.subcategories ?? [])
       .filter((s) => pins.some((p) => p.sub === s.slug))
       .map((s) => ({ kind: "sub" as const, value: s.slug, label: s.title })),
     ...["Bar", "Food", "Casino", "Grocery", "Car Rentals"]
@@ -54,9 +43,9 @@ export default function MapPage() {
   ];
 
   return (
-    <div className="flex h-[calc(100dvh-var(--tabbar-total))] flex-col">
-      <AppHeader />
-      <Suspense fallback={<div className="flex-1 animate-pulse bg-[#e8e6e3]" />}>
+    <div className="flex h-[calc(100dvh-var(--tabbar-total))] flex-col lg:h-[calc(100dvh-var(--header-h))]">
+      <h1 className="sr-only">Map of {property.name} and the local area</h1>
+      <Suspense fallback={<div className="flex-1 animate-pulse bg-[#eef0f1]" />}>
         <MapView
           pins={pins}
           filters={filters}

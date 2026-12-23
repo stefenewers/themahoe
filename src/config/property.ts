@@ -22,6 +22,17 @@ export const property = {
     twoBedroom: "https://www.airbnb.com/h/themahoe",
     oneBedroom: "https://www.airbnb.com/h/themahoeja",
   },
+  neighbourhood: "Kingston 6, Jamaica",
+  building: "The Onyx",
+  /** Listing facts (two-bedroom configuration). */
+  facts: ["2 bedrooms", "King + 2 Twin XL", "2 baths", "Up to 6 guests"],
+  hosts: [
+    { name: "Stefen", role: "Co-host", photo: "/images/hosts/stefen.jpg" },
+    { name: "Nadani", role: "Co-host", photo: "/images/hosts/nadani.jpg" },
+  ],
+  securityDesk: { label: "Building security", phone: "+18762211118", display: "+1 (876) 221-1118" },
+  parkingSpace: "Basement space #2",
+  doorCodeNote: "Your door code arrives in the Airbnb app 2 hours before check-in.",
   meta: {
     title: "The Mahoe Guest Guidebook",
     description:

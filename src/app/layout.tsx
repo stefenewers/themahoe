@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
-import { property, brand } from "@/config/property";
+import { property } from "@/config/property";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -21,12 +21,19 @@ export const metadata: Metadata = {
     title: property.meta.title,
     description: property.meta.description,
     siteName: property.name,
-    images: [{ url: "/images/cover/cover-desktop.jpg", width: 1920, height: 1280 }],
+    images: [{ url: "/images/property/primary-1.jpg", width: 1440, height: 960, alt: "The Mahoe, primary bedroom" }],
+  },
+  /** A private guest guide (address, Wi-Fi): keep it out of search engines. */
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true, nosnippet: true },
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: brand.header,
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

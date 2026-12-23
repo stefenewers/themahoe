@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
+import { useBookingSource } from "@/lib/commerce/cart";
+import { chip } from "../ui";
 import type { SearchEntry } from "@/app/search-index.json/route";
 
 const QUICK = ["WiFi", "Check-in", "Parking", "Pool", "Grocery", "Beach", "Checkout"];
@@ -69,7 +72,7 @@ function Highlight({ text, ranges }: { text: string; ranges: Range[] }) {
     if (s < pos) return;
     if (s > pos) parts.push(text.slice(pos, s));
     parts.push(
-      <mark key={i} className="rounded-sm bg-teal/35 px-0.5 text-inherit">
+      <mark key={i} className="rounded-sm bg-brand-tint px-0.5 text-inherit">
         {text.slice(s, e)}
       </mark>,
     );
@@ -127,6 +130,7 @@ export function SearchView() {
   const [index, setIndex] = useState<Indexed[] | null>(null);
   const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const source = useBookingSource();
 
   useEffect(() => {
     loadIndex().then(setIndex, () => setFailed(true));
@@ -146,7 +150,6 @@ export function SearchView() {
     const terms = normalize(query).norm.split(" ").filter(Boolean);
     if (!terms.length) return null;
 
-    const source = document.documentElement.dataset.source;
     const pool = index.filter((e) => !(source && e.hideFor.includes(source)));
     const vocab = new Set<string>();
 
@@ -183,48 +186,44 @@ export function SearchView() {
       fuzzy = true;
     }
     return { ...res, variants, fuzzy };
-  }, [index, query]);
+  }, [index, query, source]);
 
   const total = results ? results.title.length + results.content.length : 0;
 
   return (
-    <div className="mx-auto max-w-[750px] p-3 md:p-4">
+    <div className="mx-auto max-w-[760px] px-6 pb-10 pt-4 md:px-10 lg:pt-10">
+      <h1 className="mb-5 hidden text-[30px] font-bold tracking-[-0.02em] lg:block">Search the guide</h1>
       <form role="search" onSubmit={(e) => (e.preventDefault(), inputRef.current?.blur())} className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-mocha" aria-hidden />
+        <Search className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-ink" strokeWidth={2.25} aria-hidden />
         <input
           ref={inputRef}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search the guide…"
+          placeholder="Wi-Fi, parking, beaches…"
           aria-label="Search the guide"
           autoFocus
           enterKeyHint="search"
-          className="h-[52px] w-full rounded-card bg-white pl-12 pr-12 text-[16px] shadow-card outline-none ring-mocha/40 placeholder:text-muted focus:ring-2 [&::-webkit-search-cancel-button]:hidden"
+          className="h-14 w-full rounded-full border border-line-strong bg-white pl-[52px] pr-14 text-[16px] shadow-float outline-none transition-shadow placeholder:text-muted focus:border-ink [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
             type="button"
             onClick={() => (setQuery(""), inputRef.current?.focus())}
-            className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-black/5"
+            className="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-surface text-ink hover:bg-line"
             aria-label="Clear search"
           >
-            <X className="size-5" />
+            <X className="size-4" aria-hidden />
           </button>
         )}
       </form>
 
       {!query.trim() && (
-        <div className="mt-5">
-          <p className="mb-3 text-[13px] font-bold uppercase tracking-wider text-muted">Popular searches</p>
+        <div className="mt-8">
+          <p className="mb-3 text-[15px] font-semibold">Popular with guests</p>
           <div className="flex flex-wrap gap-2">
             {QUICK.map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => setQuery(q)}
-                className="rounded-full border border-black/10 bg-white px-4 py-2 text-[14px] font-semibold shadow-sm hover:border-mocha hover:text-mocha"
-              >
+              <button key={q} type="button" onClick={() => setQuery(q)} className={chip(false)}>
                 {q}
               </button>
             ))}
@@ -232,26 +231,26 @@ export function SearchView() {
         </div>
       )}
 
-      {failed && <p className="mt-6 text-center text-muted">Search is unavailable offline. Please check your connection.</p>}
-      {query.trim() && !index && !failed && <p className="mt-6 text-center text-muted">Loading…</p>}
+      {failed && <p className="mt-8 text-center text-muted">Search is unavailable offline. Please check your connection.</p>}
+      {query.trim() && !index && !failed && <p className="mt-8 text-center text-muted">Loading…</p>}
 
       {results && (
-        <div className="mt-5" aria-live="polite">
-          <p className="mb-3 text-[14px] text-muted">
+        <div className="mt-6" aria-live="polite">
+          <p className="mb-2 text-[14px] text-muted">
             {total ? `${total} result${total === 1 ? "" : "s"}` : "No results"}
-            {results.fuzzy && total > 0 && " (showing close matches)"}
+            {results.fuzzy && total > 0 && " · showing close matches"}
           </p>
-          {!total && <p className="text-[15px]">Try a different word, or browse the guide from the Info tab.</p>}
+          {!total && <p className="text-[15px]">Try a different word, or browse the guide.</p>}
 
           {results.title.length > 0 && (
-            <ResultGroup label="Title matches">
+            <ResultGroup label="Best matches">
               {results.title.map((e) => (
                 <Result key={e.id} entry={e} variants={results.variants} showSnippet={false} />
               ))}
             </ResultGroup>
           )}
           {results.content.length > 0 && (
-            <ResultGroup label="Content matches">
+            <ResultGroup label="Mentioned in">
               {results.content.map((e) => (
                 <Result key={e.id} entry={e} variants={results.variants} showSnippet />
               ))}
@@ -265,9 +264,9 @@ export function SearchView() {
 
 function ResultGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <section className="mb-6">
-      <h2 className="mb-2 text-[13px] font-bold uppercase tracking-wider text-mocha">{label}</h2>
-      <ul className="flex flex-col gap-2.5">{children}</ul>
+    <section className="mt-4">
+      <h2 className="mb-1 text-[13px] font-semibold uppercase tracking-wide text-muted">{label}</h2>
+      <ul className="divide-y divide-line">{children}</ul>
     </section>
   );
 }
@@ -276,21 +275,21 @@ function Result({ entry, variants, showSnippet }: { entry: Indexed; variants: st
   const snip = showSnippet ? snippet(entry, variants) : null;
   return (
     <li data-hide-for={entry.hideFor.join(" ") || undefined}>
-      <Link href={entry.href} className="flex items-center gap-3 rounded-card bg-white p-4 shadow-card hover:bg-white/80">
+      <Link href={entry.href} className="group flex items-start gap-4 py-4">
+        <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-brand-soft">
+          {entry.thumb && <Image src={entry.thumb} alt="" fill sizes="64px" className="object-cover" />}
+        </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[12px] font-semibold text-muted">
-            {entry.cat === entry.sub ? entry.cat : `${entry.cat} › ${entry.sub}`}
-          </p>
-          <p className="text-[16px] font-bold leading-snug">
+          <p className="text-[16px] font-semibold leading-snug group-hover:underline">
             <Highlight text={entry.title} ranges={findRanges(entry.t, variants)} />
           </p>
+          <p className="mt-0.5 text-[14px] text-muted">{entry.cat === entry.sub ? entry.cat : `${entry.cat} · ${entry.sub}`}</p>
           {snip && (
-            <p className="mt-1 line-clamp-3 text-[14px] leading-snug text-ink/80">
+            <p className="mt-1 line-clamp-2 text-[14px] leading-snug text-ink/80">
               <Highlight text={snip.text} ranges={snip.ranges} />
             </p>
           )}
         </div>
-        <ChevronRight className="size-5 shrink-0 text-mocha" strokeWidth={1.5} />
       </Link>
     </li>
   );

@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Car,
+  Compass,
   Dumbbell,
   FileText,
   Hand,
@@ -11,11 +12,11 @@ import {
   Landmark,
   ListOrdered,
   Luggage,
+  Map,
   MapPin,
   Phone,
   Salad,
   Search,
-  ShoppingBag,
   ShoppingCart,
   Smartphone,
   Sparkles,
@@ -46,13 +47,13 @@ export const categoryIcons: Record<CategoryIcon, LucideIcon> = {
 
 export const tabIcons: Record<TabIcon, LucideIcon> = {
   home: House,
-  info: Info,
-  map: MapPin,
+  guide: Compass,
+  map: Map,
+  extras: Sparkles,
   search: Search,
-  services: ShoppingBag,
 };
 
-/** Icons for Local Area Guide subcategories (fallback photo banners & map chips). */
+/** Icons for Local Area Guide subcategories (fallback banners & map markers). */
 export const subcategoryIcons: Record<string, LucideIcon> = {
   "getting-around": Car,
   "bars-nightlife": Wine,
@@ -70,5 +71,5 @@ export const subcategoryIcons: Record<string, LucideIcon> = {
 
 export function CategoryGlyph({ icon, className }: { icon: CategoryIcon; className?: string }) {
   const Icon = categoryIcons[icon] ?? Info;
-  return <Icon className={className} strokeWidth={1.25} aria-hidden />;
+  return <Icon className={className} strokeWidth={1.5} aria-hidden />;
 }
