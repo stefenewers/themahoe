@@ -37,7 +37,7 @@ export function QuickAnswers() {
     <>
       <ul className="border-t border-line">
         {picks.map((f) => (
-          <li key={f.n} className="border-b border-line">
+          <li key={f.n} data-only-unit={f.unit ?? undefined} className="border-b border-line">
             <details className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[16px] font-medium [&::-webkit-details-marker]:hidden">
                 {f.question}
@@ -51,7 +51,13 @@ export function QuickAnswers() {
         ))}
       </ul>
       <Link href={href} className="mt-5 inline-flex items-center gap-1 text-[15px] font-semibold underline underline-offset-4">
-        See all {faqs.length} questions <ChevronRight className="size-4" aria-hidden />
+        See all{" "}
+        {(["2br", "1br"] as const).map((u) => (
+          <span key={u} data-only-unit={u}>
+            {faqs.filter((f) => !f.unit || f.unit === u).length}
+          </span>
+        ))}{" "}
+        questions <ChevronRight className="size-4" aria-hidden />
       </Link>
     </>
   );

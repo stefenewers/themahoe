@@ -190,6 +190,8 @@ export function topicHrefByTitle(title: string): string {
 
 export interface Faq {
   n: number;
+  /** Set when the question only applies to one listing (`<p data-only-unit="2br">` in the FAQ). */
+  unit: "1br" | "2br" | null;
   question: string;
   /** Answer HTML, tokens not yet resolved. */
   answer: string;
@@ -199,8 +201,13 @@ export interface Faq {
 export function getFaqs(title: string): { href: string; faqs: Faq[] } {
   const ref = findTopicByTitle(title);
   if (!ref) throw new Error(`FAQ topic not found: "${title}"`);
-  const faqs = [...(ref.topic.html ?? "").matchAll(/<p><strong>(\d+)\.\s*([^<]+)<\/strong><br\s*\/?>([\s\S]*?)<\/p>/g)].map((m) => ({
-    n: Number(m[1]),
+  const faqs = [
+    ...(ref.topic.html ?? "").matchAll(
+      /<p(?: data-only-unit="(1br|2br)")?><strong>([^<]+)<\/strong><br\s*\/?>([\s\S]*?)<\/p>/g,
+    ),
+  ].map((m, i) => ({
+    n: i + 1,
+    unit: (m[1] as Faq["unit"]) ?? null,
     question: m[2].trim(),
     answer: m[3].trim(),
   }));
