@@ -32,7 +32,7 @@ export const property = {
   ],
   securityDesk: { label: "Building security", phone: "+18762211118", display: "+1 (876) 221-1118" },
   parkingSpace: "Basement space #2",
-  doorCodeNote: "Your door code arrives in the Airbnb app 2 hours before check-in.",
+  doorCodeNote: "Your door code arrives in your Airbnb messages 24 hours before check-in.",
   meta: {
     title: "The Mahoe Guest Guidebook",
     description:
