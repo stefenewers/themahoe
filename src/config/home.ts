@@ -48,6 +48,7 @@ export const faqPicks = [
   "How does check-in work?",
   "Can I check in early?",
   "How do I open and lock the door?",
+  "There's no hot water. What do I do?",
   "What time is check-out, and can I check out late?",
   "Where is the trash chute?",
   "What about TV and streaming?",
