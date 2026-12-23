@@ -25,7 +25,7 @@ export const property = {
   neighbourhood: "Kingston 6, Jamaica",
   building: "The Onyx",
   /** Listing facts for the default unit; per-unit facts live in `units` below. */
-  facts: ["2 bedrooms", "King + 2 Twin XL", "2 baths", "Up to 6 guests"],
+  facts: ["2 bedrooms", "King + 2 Twin XL (not joinable)", "2 baths", "Up to 6 guests"],
   hosts: [
     { name: "Stefen", role: "Co-host", photo: "/images/hosts/stefen.jpg" },
     { name: "Nadani", role: "Co-host", photo: "/images/hosts/nadani.jpg" },
@@ -52,7 +52,7 @@ export const units: Record<Unit, { label: string; short: string; facts: string[]
   "2br": {
     label: "Two-bedroom",
     short: "2 bedrooms",
-    facts: ["2 bedrooms", "King + 2 Twin XL", "2 baths", "Up to 6 guests"],
+    facts: ["2 bedrooms", "King + 2 Twin XL (not joinable)", "2 baths", "Up to 6 guests"],
     listingUrl: property.bookingLinks.twoBedroom,
   },
   "1br": {

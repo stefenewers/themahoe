@@ -28,7 +28,11 @@ export function ApartmentShortcuts() {
 /** "Quick answers": the most asked questions, answered in place. */
 export function QuickAnswers() {
   const { href, faqs } = getFaqs(faqTopic);
-  const picks = faqPicks.map((n) => faqs.find((f) => f.n === n)).filter((f) => f !== undefined);
+  const picks = faqPicks.map((q) => {
+    const faq = faqs.find((f) => f.question === q);
+    if (!faq) throw new Error(`Quick answers: FAQ question not found: "${q}" (see src/config/home.ts)`);
+    return faq;
+  });
   return (
     <>
       <ul className="border-t border-line">

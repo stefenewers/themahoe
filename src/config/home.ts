@@ -36,9 +36,25 @@ export const apartmentShortcuts: { label: string; icon: LucideIcon; topic: strin
   { label: "Emergencies", icon: Phone, topic: "Emergency Phone Numbers" },
 ];
 
-/** The FAQ topic, and which of its numbered questions "Quick answers" shows, in this order. */
+/**
+ * The FAQ topic, and which of its questions "Quick answers" shows, in this order: exact
+ * question text (without the number). Ranked by what guests asked most in our messages
+ * (Mar–Dec 2026). The build fails if a question here is reworded in the FAQ.
+ */
 export const faqTopic = "Things you may want to know!";
-export const faqPicks = [13, 14, 17, 19, 25, 10, 8, 22, 30, 37];
+export const faqPicks = [
+  "How many bedrooms and bathrooms are there?",
+  "Can the Twin XL beds be joined?",
+  "How does check-in work?",
+  "Can I check in early?",
+  "How do I open and lock the door?",
+  "What time is check-out, and can I check out late?",
+  "Where is the trash chute?",
+  "What about TV and streaming?",
+  "Where do towels go at check-out?",
+  "What do I do with the key?",
+  "Can I have visitors?",
+];
 
 /** Photo tour rooms that get a "how to use" link to their guide topic. */
 export const roomGuides: Record<string, { label: string; topic: string }> = {
