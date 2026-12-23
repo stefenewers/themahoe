@@ -20,6 +20,7 @@ import { btn, container } from "@/components/ui";
 import { directionsUrl, property, units, type Unit } from "@/config/property";
 import { coverPhoto } from "@/data/property-photos";
 import { UnitOnly } from "@/components/unit/UnitOnly";
+import { UnitChooser } from "@/components/unit/UnitChooser";
 import { services } from "@/data/services";
 import {
   categoryCover,
@@ -56,6 +57,7 @@ export default function HomePage() {
 
   return (
     <PageTransition>
+      <UnitChooser />
       <PageHeader title={property.name} overlay share print />
 
       <div className="lg:pt-6">

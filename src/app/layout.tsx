@@ -46,9 +46,10 @@ export const viewport: Viewport = {
  * Runs before first paint and is remembered on the device:
  *  - `?source=airbnb` hides content marked `data-hide-for="airbnb"` (OTA compliance)
  *  - `?stay=1br` / `?stay=2br` picks the unit: content marked `data-only-unit` for the
- *    other unit is hidden (both versions are prerendered).
+ *    other unit is hidden (both versions are prerendered). With no unit on this device yet,
+ *    `data-unit-unset` shows the "Which did you book?" chooser on Home.
  */
-const headScript = `(function(){try{var q=new URLSearchParams(location.search),d=document.documentElement;function r(k,p,ok){var v=q.get(p);if(v){v=v.toLowerCase();if(!ok||ok.test(v))localStorage.setItem(k,v)}return localStorage.getItem(k)}var s=r("mahoe_source","source");if(s)d.setAttribute("data-source",s);var u=r("mahoe_unit","stay",/^(1br|2br)$/);if(u)d.setAttribute("data-unit",u)}catch(e){}})();`;
+const headScript = `(function(){try{var q=new URLSearchParams(location.search),d=document.documentElement;function r(k,p,ok){var v=q.get(p);if(v){v=v.toLowerCase();if(!ok||ok.test(v))localStorage.setItem(k,v)}return localStorage.getItem(k)}var s=r("mahoe_source","source");if(s)d.setAttribute("data-source",s);var u=r("mahoe_unit","stay",/^(1br|2br)$/);if(u)d.setAttribute("data-unit",u);else d.setAttribute("data-unit-unset","")}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

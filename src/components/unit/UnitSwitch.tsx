@@ -12,6 +12,7 @@ export function setUnit(unit: Unit) {
     localStorage.setItem("mahoe_unit", unit);
   } catch {}
   document.documentElement.setAttribute("data-unit", unit);
+  document.documentElement.removeAttribute("data-unit-unset");
   listeners.forEach((l) => l());
 }
 

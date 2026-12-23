@@ -185,6 +185,17 @@ html[data-unit="1br"] .topic-section[data-only-unit="2br"]:first-child + .topic-
   border-top: 0;
 }
 
+/* "Which did you book?" on Home, only until this device has picked a unit. */
+.unit-chooser {
+  display: none;
+}
+html[data-unit-unset] .unit-chooser {
+  display: flex;
+}
+html[data-unit-unset] body:has(.unit-chooser) {
+  overflow: hidden;
+}
+
 html[data-source="airbnb"] [data-hide-for~="airbnb"] {
   display: none !important;
 }
