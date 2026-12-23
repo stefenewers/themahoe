@@ -1,23 +1,28 @@
 import type { TopicVideo as Video } from "@/data/types";
 
-/** A short, silent how-to clip. Loads nothing until the guest taps play. */
-export function TopicVideo({ video }: { video: Video }) {
+/** Short, silent how-to clips. Nothing loads until the guest taps play. Two sit side by side. */
+export function TopicVideos({ videos }: { videos: Video[] }) {
+  const pair = videos.length > 1;
   return (
-    <figure className="mb-6">
-      <video
-        controls
-        playsInline
-        muted
-        preload="none"
-        poster={video.poster}
-        width={video.width}
-        height={video.height}
-        className="h-auto max-h-[min(60vh,460px)] w-auto max-w-full rounded-2xl bg-black"
-        aria-label={video.caption}
-      >
-        <source src={video.src} type="video/mp4" />
-      </video>
-      <figcaption className="mt-2 text-[14px] text-muted">{video.caption}</figcaption>
-    </figure>
+    <div className={`mb-6 ${pair ? "grid max-w-[560px] grid-cols-2 gap-3" : ""}`}>
+      {videos.map((v) => (
+        <figure key={v.src}>
+          <video
+            controls
+            playsInline
+            muted
+            preload="none"
+            poster={v.poster}
+            width={v.width}
+            height={v.height}
+            className={`h-auto rounded-2xl bg-black ${pair ? "w-full" : "max-h-[min(60vh,460px)] w-auto max-w-full"}`}
+            aria-label={v.caption}
+          >
+            <source src={v.src} type="video/mp4" />
+          </video>
+          <figcaption className="mt-2 text-[14px] leading-snug text-muted">{v.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }

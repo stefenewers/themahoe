@@ -10,7 +10,7 @@ import { PlaceActions } from "@/components/guide/PlaceActions";
 import { TopicBody } from "@/components/guide/TopicBody";
 import { HashFocus } from "@/components/guide/HashFocus";
 import { WeatherWidget } from "@/components/guide/WeatherWidget";
-import { TopicVideo } from "@/components/guide/TopicVideo";
+import { TopicVideos } from "@/components/guide/TopicVideo";
 import { WifiCard } from "@/components/home/Sections";
 import { Footer } from "@/components/Footer";
 import { btn, chip, container } from "@/components/ui";
@@ -162,7 +162,7 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
                   <PhotoFrame image={t.photo} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 700px, 100vw" priority={i === 0} />
                 </div>
               )}
-              {t.video && <TopicVideo video={t.video} />}
+              {t.videos?.length ? <TopicVideos videos={t.videos} /> : null}
               {t.dynamic === "weather" && <WeatherWidget />}
               {/\{\{\s*WIFI_PASSWORD\s*\}\}/.test(t.html ?? "") && (
                 <div className="mb-6">

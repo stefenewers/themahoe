@@ -43,8 +43,8 @@ export interface Topic {
   place: Place | null;
   tags: string[];
   dynamic: "weather" | null;
-  /** Short how-to clip (muted, in public/videos/). */
-  video?: TopicVideo | null;
+  /** Short how-to clips (muted, in public/videos/), shown side by side. */
+  videos?: TopicVideo[];
 }
 
 export interface TopicVideo {

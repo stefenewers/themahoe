@@ -186,7 +186,23 @@
        "photo": null,
        "place": null,
        "tags": [],
-       "dynamic": null
+       "dynamic": null,
+       "videos": [
+        {
+         "src": "/videos/front-door-open.mp4",
+         "poster": "/videos/front-door-open-poster.jpg",
+         "width": 720,
+         "height": 1280,
+         "caption": "Opening: wave over the keypad until it lights up, enter your code, then press #."
+        },
+        {
+         "src": "/videos/front-door-lock.mp4",
+         "poster": "/videos/front-door-lock-poster.jpg",
+         "width": 720,
+         "height": 1280,
+         "caption": "Locking: pull the door firmly shut, then hold # until it locks."
+        }
+       ]
       },
       {
        "id": 2891420,
@@ -392,13 +408,15 @@
        "place": null,
        "tags": [],
        "dynamic": null,
-       "video": {
-        "src": "/videos/trash-chute.mp4",
-        "poster": "/videos/trash-chute-poster.jpg",
-        "width": 720,
-        "height": 1280,
-        "caption": "The walk from Unit 501 to the trash chute (15 seconds, no sound)"
-       }
+       "videos": [
+        {
+         "src": "/videos/trash-chute.mp4",
+         "poster": "/videos/trash-chute-poster.jpg",
+         "width": 720,
+         "height": 1280,
+         "caption": "The walk from Unit 501 to the trash chute (15 seconds, no sound)"
+        }
+       ]
       },
       {
        "id": 2909359,
