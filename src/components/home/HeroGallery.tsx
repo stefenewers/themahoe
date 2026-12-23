@@ -27,7 +27,7 @@ export function HeroGallery({ photos }: { photos: PropertyPhoto[] }) {
 
   const mosaic = photos.slice(0, 5);
   const arrow =
-    "pressable absolute top-1/2 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-float transition-opacity disabled:opacity-0 md:grid";
+    "pressable absolute top-1/2 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-card/95 text-ink shadow-float transition-opacity disabled:opacity-0 md:grid";
 
   return (
     <>
@@ -67,7 +67,7 @@ export function HeroGallery({ photos }: { photos: PropertyPhoto[] }) {
         </button>
         <Link
           href="/photos"
-          className="pressable absolute bottom-10 left-4 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-sm"
+          className="pressable absolute bottom-10 left-4 inline-flex items-center gap-1.5 rounded-md bg-card/95 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-sm"
         >
           <Grid3x3 className="size-3.5" aria-hidden /> All photos
         </Link>
@@ -98,7 +98,7 @@ export function HeroGallery({ photos }: { photos: PropertyPhoto[] }) {
         ))}
         <Link
           href="/photos"
-          className="pressable absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-lg border border-ink bg-white px-4 py-2 text-[14px] font-semibold shadow-sm hover:bg-surface"
+          className="pressable absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-lg border border-ink bg-card px-4 py-2 text-[14px] font-semibold shadow-sm hover:bg-surface"
         >
           <Grid3x3 className="size-4" aria-hidden /> Show all photos
         </Link>

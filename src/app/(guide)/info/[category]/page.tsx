@@ -43,7 +43,7 @@ export default async function CategoryPage({ params }: PageProps<"/info/[categor
         />
       </div>
 
-      <div className={`${container} relative z-10 -mt-6 rounded-t-[28px] bg-white pt-7 lg:mt-0 lg:rounded-none lg:pt-8`}>
+      <div className={`${container} relative z-10 -mt-6 rounded-t-[28px] bg-page pt-7 lg:mt-0 lg:rounded-none lg:pt-8`}>
         <Crumbs trail={[{ href: "/info", label: "Guide" }]} />
         <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[36px]">{category.title}</h1>
         <p className="mt-1.5 text-[16px] text-muted">

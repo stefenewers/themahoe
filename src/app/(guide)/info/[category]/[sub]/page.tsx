@@ -10,6 +10,7 @@ import { PlaceActions } from "@/components/guide/PlaceActions";
 import { TopicBody } from "@/components/guide/TopicBody";
 import { HashFocus } from "@/components/guide/HashFocus";
 import { WeatherWidget } from "@/components/guide/WeatherWidget";
+import { WifiCard } from "@/components/home/Sections";
 import { Footer } from "@/components/Footer";
 import { btn, chip, container } from "@/components/ui";
 import { property } from "@/config/property";
@@ -127,7 +128,7 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
         {showIndex && (
           <nav
             aria-label="On this page"
-            className="sticky top-[var(--header-h)] z-20 -mx-6 mt-4 border-b border-line bg-white/95 py-3 backdrop-blur md:-mx-10 lg:hidden"
+            className="sticky top-[var(--header-h)] z-20 -mx-6 mt-4 border-b border-line bg-card/95 py-3 backdrop-blur md:-mx-10 lg:hidden"
           >
             <ul className="no-scrollbar flex gap-2 overflow-x-auto px-6 md:px-10">
               {sub.topics.map((t) => (
@@ -148,7 +149,7 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
               id={`topic-${t.id}`}
               data-only-unit={topicUnit(t) ?? undefined}
               aria-labelledby={`topic-h-${t.id}`}
-              className={`rounded-2xl ${i ? "mt-10 border-t border-line pt-10" : ""}`}
+              className={`topic-section rounded-2xl ${i ? "mt-10 border-t border-line pt-10" : ""}`}
             >
               {(showIndex || t.title !== sub.title) && (
                 <h2 id={`topic-h-${t.id}`} className="mb-4 text-[22px] font-semibold leading-tight tracking-[-0.01em]">
@@ -161,6 +162,11 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
                 </div>
               )}
               {t.dynamic === "weather" && <WeatherWidget />}
+              {/\{\{\s*WIFI_PASSWORD\s*\}\}/.test(t.html ?? "") && (
+                <div className="mb-6">
+                  <WifiCard />
+                </div>
+              )}
               {t.html && <TopicBody html={rewritePlaceLinks(resolveHtml(t.html))} />}
               {t.place && (
                 <div className="mt-5">
@@ -181,7 +187,7 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
               <span className="block text-[13px] font-semibold uppercase tracking-wide text-muted">Up next</span>
               <span className="mt-1 block text-[17px] font-semibold">{next.sub.title}</span>
             </span>
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-0.5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-on-ink transition-transform group-hover:translate-x-0.5">
               <ArrowRight className="size-5" aria-hidden />
             </span>
           </Link>

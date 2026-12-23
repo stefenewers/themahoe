@@ -204,7 +204,7 @@ export function SearchView() {
           aria-label="Search the guide"
           autoFocus
           enterKeyHint="search"
-          className="h-14 w-full rounded-full border border-line-strong bg-white pl-[52px] pr-14 text-[16px] shadow-float outline-none transition-shadow placeholder:text-muted focus:border-ink [&::-webkit-search-cancel-button]:hidden"
+          className="h-14 w-full rounded-full border border-line-strong bg-card pl-[52px] pr-14 text-[16px] shadow-float outline-none transition-shadow placeholder:text-muted focus:border-ink [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button

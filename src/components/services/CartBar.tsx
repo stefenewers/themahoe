@@ -21,7 +21,7 @@ export function CartBar({ catalog }: { catalog: CatalogItem[] }) {
   return (
     <>
       <div className="h-24 lg:hidden" aria-hidden />
-      <div className="fixed inset-x-0 bottom-[var(--tabbar-total)] z-40 animate-sheet-up border-t border-line bg-white px-6 py-3 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-[380px] lg:rounded-2xl lg:border lg:shadow-float print:hidden">
+      <div className="fixed inset-x-0 bottom-[var(--tabbar-total)] z-40 animate-sheet-up border-t border-line bg-card px-6 py-3 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-[380px] lg:rounded-2xl lg:border lg:shadow-float print:hidden">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-[15px] font-semibold">

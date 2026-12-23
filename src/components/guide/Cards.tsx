@@ -71,12 +71,12 @@ export function PhotoFrame({
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       ) : (
-        <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-brand-soft via-brand-tint to-[#dccfc6]" aria-hidden>
+        <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-brand-soft via-brand-tint to-brand-mist" aria-hidden>
           <Icon className="size-10 text-brand/70" strokeWidth={1.25} />
         </div>
       )}
       {badge && (
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold shadow-sm">{badge}</span>
+        <span className="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 text-[12px] font-semibold shadow-sm">{badge}</span>
       )}
       {"credit" in (image ?? {}) && (image as Photo).credit && (
         <span className="absolute bottom-1.5 right-2 rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-white/90">{(image as Photo).credit}</span>

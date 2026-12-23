@@ -91,7 +91,7 @@ export function Configurator({
                     className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-focus-visible:ring-offset-2 ${checked ? "border-ink bg-ink" : "border-line-strong"}`}
                     aria-hidden
                   >
-                    {checked && <span className="size-2 rounded-full bg-white" />}
+                    {checked && <span className="size-2 rounded-full bg-on-ink" />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-3">
@@ -142,7 +142,7 @@ export function Configurator({
               value={date}
               min={minDate}
               onChange={(e) => setDate(e.target.value)}
-              className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-white px-3.5 text-[16px] outline-none focus:border-ink"
+              className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-card px-3.5 text-[16px] outline-none focus:border-ink"
             />
           </label>
         )}
@@ -155,7 +155,7 @@ export function Configurator({
             onChange={(e) => setNote(e.target.value)}
             rows={3}
             placeholder={notePlaceholder}
-            className="mt-2 w-full resize-none rounded-xl border border-line-strong bg-white px-3.5 py-3 text-[16px] outline-none placeholder:text-faint focus:border-ink"
+            className="mt-2 w-full resize-none rounded-xl border border-line-strong bg-card px-3.5 py-3 text-[16px] outline-none placeholder:text-faint focus:border-ink"
           />
         </label>
 
@@ -173,7 +173,7 @@ export function Configurator({
 
       {/* Phones: reserve-style bottom bar */}
       <div className="h-24 lg:hidden" aria-hidden />
-      <div className="fixed inset-x-0 bottom-[var(--tabbar-total)] z-40 border-t border-line bg-white px-6 py-3 lg:hidden print:hidden">
+      <div className="fixed inset-x-0 bottom-[var(--tabbar-total)] z-40 border-t border-line bg-card px-6 py-3 lg:hidden print:hidden">
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="truncate text-[16px] font-semibold">{live ? priceLabel : option.label}</p>

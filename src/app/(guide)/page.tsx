@@ -69,7 +69,7 @@ export default function HomePage() {
             </UnitOnly>
           ))}
           {/* Title (above the mosaic on desktop, below the carousel on phones) */}
-          <div className="relative z-10 -mt-6 rounded-t-[28px] bg-white px-6 pt-7 md:px-10 lg:order-first lg:mt-0 lg:rounded-none lg:px-0 lg:pb-6 lg:pt-0">
+          <div className="relative z-10 -mt-6 rounded-t-[28px] bg-page px-6 pt-7 md:px-10 lg:order-first lg:mt-0 lg:rounded-none lg:px-0 lg:pb-6 lg:pt-0">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[32px]">{property.name}</h1>

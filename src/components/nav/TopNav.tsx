@@ -18,7 +18,7 @@ export function TopNav() {
   return (
     <header
       style={{ viewTransitionName: "site-nav" }}
-      className="sticky top-0 z-40 hidden h-[var(--header-h)] border-b border-line bg-white/95 backdrop-blur-md lg:block print:hidden"
+      className="sticky top-0 z-40 hidden h-[var(--header-h)] border-b border-line bg-card/95 backdrop-blur-md lg:block print:hidden"
     >
       <div className={`${container} flex h-full items-center justify-between gap-6`}>
         <Logo />

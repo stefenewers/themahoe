@@ -23,14 +23,16 @@ const subscribeScroll = (cb: () => void) => {
 
 /** Mobile/tablet page header (desktop uses TopNav). */
 export function PageHeader({ title, backHref, share = false, print = false, overlay = false }: Props) {
-  const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 220, () => false);
+  // Over a photo the bar turns solid once the photo is gone; otherwise the small title
+  // appears once the page's own big heading has scrolled away (it's the same text).
+  const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > (overlay ? 220 : 64), () => false);
   const floating = overlay && !scrolled;
   const btnCls = floating ? iconCircle : iconGhost;
 
   return (
     <header
       className={`${overlay ? "fixed inset-x-0 top-0" : "sticky top-0"} z-30 flex h-[var(--header-h)] items-center gap-2 px-4 transition-[background-color,box-shadow] duration-200 lg:hidden print:hidden ${
-        floating ? "bg-transparent" : "border-b border-line bg-white/95 backdrop-blur-md"
+        floating ? "bg-transparent" : "border-b border-line bg-card/95 backdrop-blur-md"
       }`}
     >
       {backHref && (
@@ -39,7 +41,7 @@ export function PageHeader({ title, backHref, share = false, print = false, over
       <div
         aria-hidden
         className={`min-w-0 flex-1 truncate text-center text-[16px] font-semibold transition-opacity duration-200 ${
-          floating ? "opacity-0" : "opacity-100"
+          scrolled ? "opacity-100" : "opacity-0"
         } ${backHref ? "" : "pl-10"}`}
       >
         {title}

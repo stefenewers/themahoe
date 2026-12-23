@@ -56,7 +56,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         />
       </div>
 
-      <div className={`${container} relative z-10 -mt-6 rounded-t-[28px] bg-white pt-7 lg:mt-0 lg:rounded-none lg:pt-8`}>
+      <div className={`${container} relative z-10 -mt-6 rounded-t-[28px] bg-page pt-7 lg:mt-0 lg:rounded-none lg:pt-8`}>
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
           <div className="min-w-0">
             <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[34px]">{service.title}</h1>

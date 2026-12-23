@@ -11,6 +11,9 @@
   --color-line-strong: #dddddd;
   --color-surface: #f7f7f7;
   --color-page: #ffffff;
+  --color-card: #ffffff; /* cards, sheets, bars */
+  --color-on-ink: #ffffff; /* text on ink buttons and chips */
+  --color-map: #eef0f1;
 
   /* Brand: refined Mahoe taupe */
   --color-brand: #8e766c;
@@ -18,6 +21,8 @@
   --color-brand-deep: #4d3d36;
   --color-brand-soft: #f6f1ed;
   --color-brand-tint: #ece3dc;
+  --color-brand-mist: #dccfc6;
+  --color-brand-press: #4d3d36; /* pressed brand button, weather card: same in both schemes */
   --color-taupe: #aa9586;
   --color-mocha: #8e766c;
   --color-teal: #3ed9cb;
@@ -46,6 +51,59 @@
   :root {
     --tabbar-total: 0px;
     --header-h: 80px;
+  }
+}
+
+/* Dark mode follows the phone. Screen only: printing stays light. */
+html {
+  color-scheme: light dark;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --color-ink: #ececec;
+    --color-muted: #a8a8a8;
+    --color-faint: #7f7f7f;
+    --color-line: #2a2a2a;
+    --color-line-strong: #3b3b3b;
+    --color-surface: #1e1e1e;
+    --color-page: #121212;
+    --color-card: #1a1a1a;
+    --color-on-ink: #121212;
+    --color-map: #1e2022;
+    --color-brand-deep: #e7d7cc;
+    --color-brand-soft: #2b231f;
+    --color-brand-tint: #3a2f29;
+    --color-brand-mist: #4a3b33;
+    --color-success: #46c486;
+    --color-warn: #f0a35e;
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.3);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.3);
+  }
+  /* The print preview page stays a white sheet. */
+  .print-doc {
+    color-scheme: light;
+    --color-ink: #222222;
+    --color-muted: #6a6a6a;
+    --color-faint: #929292;
+    --color-line: #ebebeb;
+    --color-line-strong: #dddddd;
+    --color-surface: #f7f7f7;
+    --color-page: #ffffff;
+    --color-card: #ffffff;
+    --color-on-ink: #ffffff;
+    --color-brand-deep: #4d3d36;
+    --color-brand-soft: #f6f1ed;
+    --color-brand-tint: #ece3dc;
+  }
+  .leaflet-container .mahoe-soft-tiles {
+    filter: invert(1) hue-rotate(180deg) saturate(0.25) brightness(0.9) contrast(0.85);
+  }
+  html .leaflet-container .leaflet-control-attribution {
+    background: rgb(0 0 0 / 0.6);
+    color: #bbb;
+  }
+  html .leaflet-container .leaflet-control-attribution a {
+    color: #ddd;
   }
 }
 
@@ -117,6 +175,14 @@ body {
 html:not([data-unit="1br"]) [data-only-unit="1br"],
 html[data-unit="1br"] [data-only-unit="2br"] {
   display: none !important;
+}
+
+/* A hidden first topic (other unit) must not leave a divider above the next one. */
+html:not([data-unit="1br"]) .topic-section[data-only-unit="1br"]:first-child + .topic-section,
+html[data-unit="1br"] .topic-section[data-only-unit="2br"]:first-child + .topic-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 html[data-source="airbnb"] [data-hide-for~="airbnb"] {
@@ -365,7 +431,7 @@ html[data-source="airbnb"] [data-show-for~="airbnb"] {
 /* Leaflet */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #eef0f1;
+  background: var(--color-map);
 }
 .mahoe-soft-tiles {
   filter: saturate(0.3) brightness(1.05) contrast(0.92);
@@ -407,7 +473,7 @@ html[data-source="airbnb"] [data-show-for~="airbnb"] {
   overflow: hidden;
   text-overflow: ellipsis;
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
   font-size: 13px;
   font-weight: 600;
   padding: 6px 12px;
@@ -422,7 +488,7 @@ html[data-source="airbnb"] [data-show-for~="airbnb"] {
   height: 44px;
   border-radius: 999px;
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
   border: 3px solid #fff;
   box-shadow: var(--shadow-float);
 }

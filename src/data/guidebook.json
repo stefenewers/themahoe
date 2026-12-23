@@ -259,8 +259,8 @@
        "id": 3348192,
        "slug": "booked-the-one-bedroom",
        "title": "Booked the One-Bedroom?",
-       "html": "<h2>Booked the one-bedroom listing?</h2>\n<p>Your booking includes the king suite and its en-suite bathroom, the living room, kitchen, balcony and laundry area, plus the shared rooftop pool, gym and trail and one basement parking space.</p>\n<p>The <strong>second bedroom and second bathroom stay locked</strong> for your whole stay. You'll see two closed doors. Nobody else uses them or the apartment during your booking.</p>\n<p>Up to 4 guests (king sleeps 3, sofa sleeps 1). One-bedroom stays are up to 7 nights.</p>\n<p>Where this guide mentions the second bedroom, second bathroom or their TV, that applies to two-bedroom bookings only.</p>\n<p>Want both bedrooms? Message us in the Airbnb app; we can often switch you to the two-bedroom listing.</p>",
-       "text": "Booked the one-bedroom listing?\n\nYour booking includes the king suite and its en-suite bathroom, the living room, kitchen, balcony and laundry area, plus the shared rooftop pool, gym and trail and one basement parking space.\n\nThe second bedroom and second bathroom stay locked for your whole stay. You'll see two closed doors. Nobody else uses them or the apartment during your booking.\n\nUp to 4 guests (king sleeps 3, sofa sleeps 1). One-bedroom stays are up to 7 nights.\n\nWhere this guide mentions the second bedroom, second bathroom or their TV, that applies to two-bedroom bookings only.\n\nWant both bedrooms? Message us in the Airbnb app; we can often switch you to the two-bedroom listing.",
+       "html": "<p>Your booking includes the king suite and its en-suite bathroom, the living room, kitchen, balcony and laundry area, plus the shared rooftop pool, gym and trail and one basement parking space.</p>\n<p>The <strong>second bedroom and second bathroom stay locked</strong> for your whole stay. You'll see two closed doors. Nobody else uses them or the apartment during your booking.</p>\n<p>Up to 4 guests (king sleeps 3, sofa sleeps 1). One-bedroom stays are up to 7 nights.</p>\n<p>Where this guide mentions the second bedroom, second bathroom or their TV, that applies to two-bedroom bookings only.</p>\n<p>Want both bedrooms? Message us in the Airbnb app; we can often switch you to the two-bedroom listing.</p>",
+       "text": "Your booking includes the king suite and its en-suite bathroom, the living room, kitchen, balcony and laundry area, plus the shared rooftop pool, gym and trail and one basement parking space.\n\nThe second bedroom and second bathroom stay locked for your whole stay. You'll see two closed doors. Nobody else uses them or the apartment during your booking.\n\nUp to 4 guests (king sleeps 3, sofa sleeps 1). One-bedroom stays are up to 7 nights.\n\nWhere this guide mentions the second bedroom, second bathroom or their TV, that applies to two-bedroom bookings only.\n\nWant both bedrooms? Message us in the Airbnb app; we can often switch you to the two-bedroom listing.",
        "photo": null,
        "place": null,
        "tags": [],
@@ -1706,7 +1706,14 @@
        "html": "<p><strong>Location:</strong> Sovereign Centre, 23 Hope Road, Kingston 6<br><strong>Distance from the apartment:</strong> Approximately 3 minutes by car</p>\n<p>Cafe Blue is a well-known Jamaican caf&eacute; offering locally grown Blue Mountain coffee alongside a relaxed breakfast and lunch menu.</p>\n<hr>\n<h3>What to Expect</h3>\n<p>&bull; Jamaican Blue Mountain coffee<br>&bull; Espresso drinks and specialty beverages<br>&bull; Breakfast options<br>&bull; Sandwiches and light lunches<br>&bull; Pastries and baked goods</p>\n<p>It&rsquo;s a great spot for a morning coffee run, casual work session, or light midday meal.</p>\n<hr>\n<h3>Good to Know</h3>\n<p>&bull; Comfortable seating<br>&bull; Popular during morning hours<br>&bull; Located within Sovereign Centre alongside other shops and restaurants</p>\n<p>A convenient and reliable caf&eacute; just minutes from the apartment.</p>",
        "text": "Location: Sovereign Centre, 23 Hope Road, Kingston 6\nDistance from the apartment: Approximately 3 minutes by car\n\nCafe Blue is a well-known Jamaican café offering locally grown Blue Mountain coffee alongside a relaxed breakfast and lunch menu.\n\nWhat to Expect\n\n• Jamaican Blue Mountain coffee\n• Espresso drinks and specialty beverages\n• Breakfast options\n• Sandwiches and light lunches\n• Pastries and baked goods\n\nIt’s a great spot for a morning coffee run, casual work session, or light midday meal.\n\nGood to Know\n\n• Comfortable seating\n• Popular during morning hours\n• Located within Sovereign Centre alongside other shops and restaurants\n\nA convenient and reliable café just minutes from the apartment.",
        "photo": null,
-       "place": null,
+       "place": {
+        "name": "Cafe Blue Sovereign Centre",
+        "placeId": null,
+        "lat": 18.0213182,
+        "lng": -76.7687417,
+        "pinType": "coffee_shop",
+        "tripadvisor": null
+       },
        "tags": [
         "Food"
        ],
@@ -3788,6 +3795,14 @@
     "pinType": "other",
     "lat": 18.0076304,
     "lng": -76.77756339999999
+   },
+   {
+    "topicId": 2908794,
+    "subcategoryId": 1284692,
+    "title": "Cafe Blue Sovereign Centre",
+    "pinType": "coffee_shop",
+    "lat": 18.0213182,
+    "lng": -76.7687417
    }
   ],
   "pinTypes": [

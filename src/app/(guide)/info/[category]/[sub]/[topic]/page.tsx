@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/nav/PageHeader";
 import { Crumbs } from "@/components/nav/Crumbs";
 import { PhotoFrame, PlaceCard, shortDistance } from "@/components/guide/Cards";
 import { PlaceActions } from "@/components/guide/PlaceActions";
+import { StickyActionBar } from "@/components/guide/StickyActionBar";
 import { TopicBody } from "@/components/guide/TopicBody";
 import { Divider } from "@/components/home/Sections";
 import { Footer } from "@/components/Footer";
@@ -70,7 +71,7 @@ export default async function PlacePage({ params }: PageProps<"/info/[category]/
         </Morph>
       </div>
 
-      <div className={`${container} relative z-10 -mt-6 rounded-t-[28px] bg-white pt-7 lg:mt-0 lg:rounded-none lg:pt-8`}>
+      <div className={`${container} relative z-10 -mt-6 rounded-t-[28px] bg-page pt-7 lg:mt-0 lg:rounded-none lg:pt-8`}>
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
           <div className="min-w-0">
             <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[34px]">{topic.title}</h1>
@@ -110,7 +111,7 @@ export default async function PlacePage({ params }: PageProps<"/info/[category]/
             <TopicBody html={rewritePlaceLinks(resolveHtml(facts.location || facts.distance ? stripPlaceFacts(topic.html) : topic.html))} />
 
             {topic.place && (
-              <div className="mt-8 lg:hidden">
+              <div id="place-actions" className="mt-8 lg:hidden">
                 <PlaceActions topicId={topic.id} place={topic.place} />
               </div>
             )}
@@ -157,7 +158,7 @@ export default async function PlacePage({ params }: PageProps<"/info/[category]/
 
       {/* Phones: sticky action bar, like a listing's reserve bar */}
       {topic.place && (
-        <div className="fixed inset-x-0 bottom-[var(--tabbar-total)] z-40 border-t border-line bg-white/95 px-6 py-3 backdrop-blur lg:hidden print:hidden">
+        <StickyActionBar targetId="place-actions">
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0">
               <p className="truncate text-[15px] font-semibold">{topic.title}</p>
@@ -172,7 +173,7 @@ export default async function PlacePage({ params }: PageProps<"/info/[category]/
               <Navigation className="size-[18px]" aria-hidden /> Directions
             </a>
           </div>
-        </div>
+        </StickyActionBar>
       )}
       {topic.place && <div className="h-[72px] lg:hidden" aria-hidden />}
     </PageTransition>

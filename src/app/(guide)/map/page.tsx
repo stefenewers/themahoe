@@ -51,7 +51,7 @@ export default function MapPage() {
   return (
     <div className="flex h-[calc(100dvh-var(--tabbar-total))] flex-col lg:h-[calc(100dvh-var(--header-h))]">
       <h1 className="sr-only">Map of {property.name} and the local area</h1>
-      <Suspense fallback={<div className="flex-1 animate-pulse bg-[#eef0f1]" />}>
+      <Suspense fallback={<div className="flex-1 animate-pulse bg-map" />}>
         <MapView
           pins={pins}
           filters={filters}

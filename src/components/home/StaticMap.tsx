@@ -16,7 +16,7 @@ export function StaticMap({ lat, lng, zoom = 15, className = "" }: { lat: number
   for (let dx = -3; dx <= 3; dx++) for (let dy = -2; dy <= 2; dy++) tiles.push({ x: x0 + dx, y: y0 + dy, dx, dy });
 
   return (
-    <div className={`relative overflow-hidden bg-[#eef0f1] ${className}`}>
+    <div className={`relative overflow-hidden bg-map ${className}`}>
       <div className="mahoe-soft-tiles absolute inset-0" aria-hidden>
         {tiles.map((t) => (
           // eslint-disable-next-line @next/next/no-img-element -- raw map tiles
@@ -35,7 +35,7 @@ export function StaticMap({ lat, lng, zoom = 15, className = "" }: { lat: number
       </div>
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <span className="absolute inset-0 -m-6 animate-ping rounded-full bg-brand/20 [animation-duration:2.4s]" aria-hidden />
-        <span className="relative grid size-12 place-items-center rounded-full bg-ink text-white shadow-float ring-4 ring-white">
+        <span className="relative grid size-12 place-items-center rounded-full bg-ink text-on-ink shadow-float ring-4 ring-page">
           <House className="size-5" strokeWidth={2} aria-hidden />
         </span>
       </div>

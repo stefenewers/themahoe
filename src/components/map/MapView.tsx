@@ -277,7 +277,7 @@ export function MapView({
     <div className="relative min-h-0 flex-1">
       <div
         ref={el}
-        className="absolute inset-0 bg-[#eef0f1]"
+        className="absolute inset-0 bg-map"
         role="application"
         aria-label="Map of The Mahoe and the local area"
       />
@@ -288,7 +288,7 @@ export function MapView({
             <BackButton
               href={backHref}
               label="Back to the place"
-              className="pressable ml-4 mr-1 grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink shadow-soft lg:ml-6"
+              className="pressable ml-4 mr-1 grid size-10 shrink-0 place-items-center rounded-full bg-card text-ink shadow-soft lg:ml-6"
             />
           )}
           <div
@@ -331,7 +331,7 @@ export function MapView({
           className="px-4 text-[13px] font-medium text-ink/70 lg:px-6"
           aria-live="polite"
         >
-          <span className="rounded-full bg-white/90 px-2.5 py-1 shadow-soft">
+          <span className="rounded-full bg-card/90 px-2.5 py-1 shadow-soft">
             {visible.length} {visible.length === 1 ? "place" : "places"}
           </span>
         </p>
@@ -340,7 +340,7 @@ export function MapView({
       <button
         type="button"
         onClick={recenter}
-        className="pressable absolute bottom-[40px] right-[10px] z-[500] md:bottom-[104px] grid size-[34px] place-items-center rounded-full bg-white text-ink shadow-float"
+        className="pressable absolute bottom-[40px] right-[10px] z-[500] md:bottom-[104px] grid size-[34px] place-items-center rounded-full bg-card text-ink shadow-float"
         aria-label={`Show ${home.name}`}
       >
         <LocateFixed className="size-[18px]" aria-hidden />
@@ -348,10 +348,10 @@ export function MapView({
 
       {selected && (
         <div className="absolute inset-x-0 bottom-0 z-[1100] p-3 md:bottom-4 md:left-4 md:right-auto md:w-[380px] md:p-0">
-          <div className="relative animate-sheet-up overflow-hidden rounded-2xl bg-white shadow-float">
+          <div className="relative animate-sheet-up overflow-hidden rounded-2xl bg-card shadow-float">
             {selected.kind === "home" ? (
               <div className="flex items-start gap-4 p-4">
-                <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink text-white">
+                <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink text-on-ink">
                   <House className="size-6" strokeWidth={1.6} aria-hidden />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -396,7 +396,7 @@ function CloseBtn({
     <button
       type="button"
       onClick={onClick}
-      className={`grid size-8 shrink-0 place-items-center rounded-full ${overlay ? "bg-white/95 shadow-soft" : "bg-surface"} text-ink`}
+      className={`grid size-8 shrink-0 place-items-center rounded-full ${overlay ? "bg-card/95 shadow-soft" : "bg-surface"} text-ink`}
       aria-label="Close"
     >
       <X className="size-4" aria-hidden />
@@ -410,7 +410,7 @@ function PinCard({ pin, onClose }: { pin: MapPin; onClose: () => void }) {
     <div>
       <Link
         href={pin.href}
-        className="relative block aspect-[2/1] bg-gradient-to-br from-brand-soft via-brand-tint to-[#dccfc6]"
+        className="relative block aspect-[2/1] bg-gradient-to-br from-brand-soft via-brand-tint to-brand-mist"
       >
         {pin.photo ? (
           <Image

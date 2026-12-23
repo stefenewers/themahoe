@@ -93,7 +93,7 @@ export function WeatherWidget() {
   const now = describe(data.current.weather_code, data.current.is_day === 1);
 
   return (
-    <section className="mb-5 overflow-hidden rounded-2xl bg-gradient-to-br from-brand to-brand-deep text-white" aria-label="Kingston weather">
+    <section className="mb-5 overflow-hidden rounded-2xl bg-gradient-to-br from-brand to-brand-press text-white" aria-label="Kingston weather">
       <div className="flex items-start justify-between p-4 pb-2">
         <div>
           <p className="text-[13px] font-semibold uppercase tracking-wider text-white/80">Kingston, Jamaica · now</p>
@@ -110,7 +110,7 @@ export function WeatherWidget() {
               type="button"
               onClick={() => switchUnit(u)}
               aria-pressed={unit === u}
-              className={`rounded-full px-3 py-1 ${unit === u ? "bg-white text-brand-deep" : "text-white/90"}`}
+              className={`rounded-full px-3 py-1 ${unit === u ? "bg-white text-brand-press" : "text-white/90"}`}
             >
               °{u}
             </button>

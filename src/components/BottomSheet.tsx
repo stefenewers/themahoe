@@ -71,7 +71,7 @@ export function BottomSheet({ open, onClose, title, children, footer, size = "md
           aria-modal="true"
           aria-label={title}
           tabIndex={-1}
-          className={`animate-sheet-up md:animate-pop-in flex max-h-[90dvh] w-full flex-col rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-sheet outline-none md:max-h-[85dvh] md:rounded-[24px] md:pb-0 ${
+          className={`animate-sheet-up md:animate-pop-in flex max-h-[90dvh] w-full flex-col rounded-t-[28px] bg-card pb-[env(safe-area-inset-bottom)] shadow-sheet outline-none md:max-h-[85dvh] md:rounded-[24px] md:pb-0 ${
             size === "lg" ? "md:max-w-[680px]" : "md:max-w-[520px]"
           }`}
           style={{ transform: dy ? `translateY(${dy}px)` : undefined, transition: dy ? "none" : "transform .2s" }}

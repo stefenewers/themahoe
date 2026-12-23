@@ -57,7 +57,7 @@ export function Hosts() {
             alt={h.name}
             width={56}
             height={56}
-            className={`size-14 rounded-full object-cover ring-[3px] ring-white ${i ? "" : "relative z-10"}`}
+            className={`size-14 rounded-full object-cover ring-[3px] ring-page ${i ? "" : "relative z-10"}`}
           />
         ))}
       </div>
@@ -119,11 +119,11 @@ export function StayCard({ guideHref, compact = false }: { guideHref: string; co
       <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-line-strong">
         <div className="border-r border-line-strong p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.08em]">Check-in</p>
-          <p className="mt-1 text-[16px] font-medium">From {property.checkinTime}</p>
+          <p className="mt-1 whitespace-nowrap text-[16px] font-medium">From {property.checkinTime}</p>
         </div>
         <div className="p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.08em]">Checkout</p>
-          <p className="mt-1 text-[16px] font-medium">By {property.checkoutTime}</p>
+          <p className="mt-1 whitespace-nowrap text-[16px] font-medium">By {property.checkoutTime}</p>
         </div>
         <div className="col-span-2 flex items-start gap-3 border-t border-line-strong p-3.5">
           <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -151,7 +151,7 @@ export function StayCard({ guideHref, compact = false }: { guideHref: string; co
 }
 
 /** Wi-Fi details with tap-to-copy (credentials resolved server-side from env). */
-export function WifiCard({ detailsHref }: { detailsHref: string }) {
+export function WifiCard({ detailsHref }: { detailsHref?: string }) {
   const { ssid, password } = wifiCredentials();
   const gated = wifiGated();
   return (
@@ -183,9 +183,11 @@ export function WifiCard({ detailsHref }: { detailsHref: string }) {
           {!gated && password && <CopyButton value={password} />}
         </div>
       </dl>
-      <Link href={detailsHref} className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold underline underline-offset-4">
-        All networks & troubleshooting <ChevronRight className="size-4" />
-      </Link>
+      {detailsHref && (
+        <Link href={detailsHref} className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold underline underline-offset-4">
+          All networks & troubleshooting <ChevronRight className="size-4" />
+        </Link>
+      )}
     </div>
   );
 }
