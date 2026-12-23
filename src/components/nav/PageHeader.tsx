@@ -1,11 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
 import { iconCircle, iconGhost } from "../ui";
 import { ShareButton } from "../ShareButton";
 import { PrintButton } from "./PrintButton";
+import { BackButton } from "./BackButton";
 
 interface Props {
   title?: string;
@@ -35,9 +34,7 @@ export function PageHeader({ title, backHref, share = false, print = false, over
       }`}
     >
       {backHref && (
-        <Link href={backHref} className={`${btnCls} shrink-0`} aria-label="Back">
-          <ChevronLeft className="size-5" strokeWidth={2} />
-        </Link>
+        <BackButton href={backHref} className={`${btnCls} shrink-0`} />
       )}
       <div
         aria-hidden

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Map as MapIcon } from "lucide-react";
 import { PageTransition } from "@/components/PageTransition";
 import { PageHeader } from "@/components/nav/PageHeader";
+import { Crumbs } from "@/components/nav/Crumbs";
 import { PhotoFrame, PlaceCard } from "@/components/guide/Cards";
 import { PlaceActions } from "@/components/guide/PlaceActions";
 import { TopicBody } from "@/components/guide/TopicBody";
@@ -19,6 +20,7 @@ import {
   getSubcategory,
   isPlaceCategory,
   nextSubcategory,
+  topicUnit,
   rewritePlaceLinks,
   subcategoryHref,
   toPlaceCard,
@@ -49,21 +51,7 @@ export default async function SubcategoryPage({ params }: PageProps<"/info/[cate
       <PageHeader title={sub.title} backHref={backHref} share={sub.title} print={!isPlaceCategory(category)} />
       <HashFocus />
       <div className={`${container} pt-4 lg:pt-10`}>
-        <nav aria-label="Breadcrumb" className="mb-2 hidden text-[14px] text-muted lg:block">
-          <Link href="/info" className="hover:text-ink hover:underline">
-            Guide
-          </Link>
-          {!single && (
-            <>
-              <span className="mx-2" aria-hidden>
-                ›
-              </span>
-              <Link href={categoryHref(category)} className="hover:text-ink hover:underline">
-                {category.title}
-              </Link>
-            </>
-          )}
-        </nav>
+        <Crumbs trail={[{ href: "/info", label: "Guide" }, ...(single ? [] : [{ href: categoryHref(category), label: category.title }])]} />
         <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[36px]">{sub.title}</h1>
         {!single && !isPlaceCategory(category) && <p className="mt-1.5 text-[16px] text-muted lg:hidden">{category.title}</p>}
 
@@ -143,7 +131,7 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
           >
             <ul className="no-scrollbar flex gap-2 overflow-x-auto px-6 md:px-10">
               {sub.topics.map((t) => (
-                <li key={t.id}>
+                <li key={t.id} data-only-unit={topicUnit(t) ?? undefined}>
                   <a href={`#topic-${t.id}`} className={chip(false)}>
                     {t.title}
                   </a>
@@ -158,6 +146,7 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
             <section
               key={t.id}
               id={`topic-${t.id}`}
+              data-only-unit={topicUnit(t) ?? undefined}
               aria-labelledby={`topic-h-${t.id}`}
               className={`rounded-2xl ${i ? "mt-10 border-t border-line pt-10" : ""}`}
             >
@@ -205,7 +194,7 @@ function Article({ category, sub }: { category: Category; sub: Subcategory }) {
             <p className="text-[13px] font-semibold uppercase tracking-wide text-muted">On this page</p>
             <ul className="mt-3 space-y-1">
               {sub.topics.map((t) => (
-                <li key={t.id}>
+                <li key={t.id} data-only-unit={topicUnit(t) ?? undefined}>
                   <a href={`#topic-${t.id}`} className="-mx-2 block rounded-lg px-2 py-1.5 text-[15px] hover:bg-surface">
                     {t.title}
                   </a>

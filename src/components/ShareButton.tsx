@@ -64,7 +64,7 @@ export function ShareButton({ title, variant = "ghost" }: { title?: string; vari
           <>
             <div className="mb-5 flex items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element -- tiny preview */}
-              <img src="/images/property/primary-1.jpg" alt="" className="size-16 rounded-xl object-cover" />
+              <img src="/images/listing/king-suite-mountain-views.jpg" alt="" className="size-16 rounded-xl object-cover" />
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-semibold">{shareTitle}</p>
                 <p className="truncate text-[13px] text-muted">{property.address.line1}, {property.neighbourhood}</p>

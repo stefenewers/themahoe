@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Map as MapIcon } from "lucide-react";
 import { PageTransition } from "@/components/PageTransition";
 import { PageHeader } from "@/components/nav/PageHeader";
+import { Crumbs } from "@/components/nav/Crumbs";
 import { CoverCard, PhotoFrame } from "@/components/guide/Cards";
 import { Footer } from "@/components/Footer";
 import { CategoryGlyph, subcategoryIcons } from "@/components/icons";
@@ -43,11 +44,7 @@ export default async function CategoryPage({ params }: PageProps<"/info/[categor
       </div>
 
       <div className={`${container} relative z-10 -mt-6 rounded-t-[28px] bg-white pt-7 lg:mt-0 lg:rounded-none lg:pt-8`}>
-        <nav aria-label="Breadcrumb" className="mb-2 hidden text-[14px] text-muted lg:block">
-          <Link href="/info" className="hover:text-ink hover:underline">
-            Guide
-          </Link>
-        </nav>
+        <Crumbs trail={[{ href: "/info", label: "Guide" }]} />
         <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[36px]">{category.title}</h1>
         <p className="mt-1.5 text-[16px] text-muted">
           {places ? `${placeCount} hand-picked places in ${category.subcategories.length} collections` : `${category.subcategories.length} sections`}

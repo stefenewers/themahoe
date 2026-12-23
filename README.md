@@ -16,6 +16,18 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · Lea
 
 Guests arriving with **`?source=airbnb`** don't see the **Book Again** section (Airbnb OTA rule). This is remembered on their device.
 
+### One guide, two units
+
+The site serves both listings. The unit decides the hero photos, the fact line, the photo tour, and which unit-specific topics appear.
+
+| Link to send | Shows |
+|---|---|
+| `https://themahoe.com/2br` (or no parameter) | Two-bedroom guide (default) |
+| `https://themahoe.com/1br` | One-bedroom guide (no second bedroom or second bathroom) |
+| `?stay=1br` / `?stay=2br` | Same, on any page. Combine with `source`: `/?stay=1br&source=airbnb` |
+
+The choice is remembered on the guest's device. The footer has a "Booked the other unit?" switch. Only `?source=direct` shows direct checkout copy.
+
 ---
 
 ## Local development
@@ -57,7 +69,9 @@ All guide content is in **`src/data/guidebook.json`** (categories → subcategor
 
 - **Check-in / check-out times, name, address, booking links:** `src/config/property.ts`. Content uses `{{checkin_time}}` and `{{checkout_time}}`, so changing them there updates every page.
 - **Wi-Fi:** content contains `{{WIFI_SSID}}` and `{{WIFI_PASSWORD}}`. The real values come only from env vars.
-- **Photos:** `public/images/topics/` (Touch Stay topic photos), `public/images/places/` (refreshed Google photos), `public/images/cover/`.
+- **Photos:** `public/images/listing/` (Airbnb listing photos), `public/images/topics/` (Touch Stay topic photos), `public/images/places/` (refreshed Google photos), `public/images/cover/`.
+- **Which photo goes where:** `src/data/property-photos.ts` sets the room groups, the category covers and the photos hidden per unit. `src/data/services.ts` sets the Extras images.
+- **Re-pull listing photos:** `npm run import:listing-photos` downloads both Airbnb listings' photos in listing order, with captions, into `public/images/listing/` and `src/data/listing-photos.json`. Run it after you change photos on Airbnb. The photo ids come from the captions, so if a caption changes, check that `property-photos.ts` and `services.ts` still build.
 - **Tabs:** `src/config/navigation.ts`.
 
 ### Re-importing from Touch Stay (one-time migration tool)

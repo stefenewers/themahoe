@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
    * Crawling stays allowed on purpose: a crawler has to fetch a page to see "noindex",
    * and link previews (iMessage, WhatsApp, Slack) keep working.
    */
+  /** Short links per listing: themahoe.com/1br and /2br (also usable in Hospitable templates). */
+  async redirects() {
+    return [
+      { source: "/1br", destination: "/?stay=1br", permanent: false },
+      { source: "/2br", destination: "/?stay=2br", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

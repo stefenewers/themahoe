@@ -19,8 +19,8 @@ export const features = {
 } as const;
 
 export const tabs: TabItem[] = [
-  { label: "Home", href: "/", icon: "home", match: ["/"], enabled: true },
-  { label: "Guide", href: "/info", icon: "guide", match: ["/info", "/photos"], enabled: true },
+  { label: "Home", href: "/", icon: "home", match: ["/", "/photos"], enabled: true },
+  { label: "Guide", href: "/info", icon: "guide", match: ["/info"], enabled: true },
   { label: "Map", href: "/map", icon: "map", match: ["/map"], enabled: true },
   { label: "Extras", href: "/services", icon: "extras", match: ["/services", "/pay"], enabled: features.services },
   { label: "Search", href: "/search", icon: "search", match: ["/search"], enabled: true },

@@ -24,3 +24,6 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 .vercel
+
+# Third-party AI tester toolkit (run locally, not part of the site)
+mobile-agent-testers/

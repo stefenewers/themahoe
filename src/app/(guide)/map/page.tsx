@@ -5,6 +5,8 @@ import { shortDistance } from "@/components/guide/Cards";
 import { directionsUrl, property } from "@/config/property";
 import { getGuidebook, getLocalArea, getTopicIndex, placeFacts } from "@/lib/guidebook";
 
+const FIRST = [/restaurant/i, /grocery/i, /bars?\b/i, /beach/i, /healthy/i, /local fav/i];
+
 export const metadata: Metadata = { title: "Map" };
 
 export default function MapPage() {
@@ -36,6 +38,10 @@ export default function MapPage() {
   const filters: MapFilter[] = [
     ...(getLocalArea()?.subcategories ?? [])
       .filter((s) => pins.some((p) => p.sub === s.slug))
+      // What guests look for first leads the chip row.
+      .map((s, i) => ({ s, rank: FIRST.findIndex((re) => re.test(s.title)), i }))
+      .sort((a, b) => (a.rank < 0 ? 99 : a.rank) - (b.rank < 0 ? 99 : b.rank) || a.i - b.i)
+      .map(({ s }) => s)
       .map((s) => ({ kind: "sub" as const, value: s.slug, label: s.title })),
     ...["Bar", "Food", "Casino", "Grocery", "Car Rentals"]
       .filter((t) => pins.some((p) => p.tags.includes(t)))

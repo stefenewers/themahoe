@@ -175,3 +175,8 @@ export function stripPlaceFacts(html: string) {
     n++ < 2 ? "" : m,
   );
 }
+
+/** Topics written for one unit only (shown just to those guests). */
+export function topicUnit(topic: Topic): "1br" | "2br" | null {
+  return /booked the one-bedroom/i.test(topic.title) ? "1br" : null;
+}

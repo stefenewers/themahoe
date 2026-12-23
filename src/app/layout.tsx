@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: property.meta.title,
     description: property.meta.description,
     siteName: property.name,
-    images: [{ url: "/images/property/primary-1.jpg", width: 1440, height: 960, alt: "The Mahoe, primary bedroom" }],
+    images: [{ url: "/images/listing/king-suite-mountain-views.jpg", alt: "The Mahoe king suite with mountain views" }],
   },
   /** A private guest guide (address, Wi-Fi): keep it out of search engines. */
   robots: {
@@ -40,16 +40,18 @@ export const viewport: Viewport = {
 };
 
 /**
- * OTA compliance: `?source=airbnb` (remembered for the visit) hides content
- * marked `data-hide-for="airbnb"` before first paint.
+ * Runs before first paint and is remembered on the device:
+ *  - `?source=airbnb` hides content marked `data-hide-for="airbnb"` (OTA compliance)
+ *  - `?stay=1br` / `?stay=2br` picks the unit: content marked `data-only-unit` for the
+ *    other unit is hidden (both versions are prerendered).
  */
-const otaScript = `(function(){try{var k="mahoe_source",p=new URLSearchParams(location.search).get("source");if(p)localStorage.setItem(k,p.toLowerCase());var s=localStorage.getItem(k);if(s)document.documentElement.setAttribute("data-source",s)}catch(e){}})();`;
+const headScript = `(function(){try{var q=new URLSearchParams(location.search),d=document.documentElement;function r(k,p,ok){var v=q.get(p);if(v){v=v.toLowerCase();if(!ok||ok.test(v))localStorage.setItem(k,v)}return localStorage.getItem(k)}var s=r("mahoe_source","source");if(s)d.setAttribute("data-source",s);var u=r("mahoe_unit","stay",/^(1br|2br)$/);if(u)d.setAttribute("data-unit",u)}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${figtree.variable} antialiased`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: otaScript }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body className="min-h-dvh bg-page font-sans text-ink">{children}</body>
     </html>

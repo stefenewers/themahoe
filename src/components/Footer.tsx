@@ -2,6 +2,7 @@ import Link from "next/link";
 import { property } from "@/config/property";
 import { Monogram } from "./brand/Logo";
 import { container } from "./ui";
+import { UnitSwitch } from "./unit/UnitSwitch";
 
 /** Cached so pages stay prerendered (Cache Components forbids a bare `new Date()`). */
 async function Year() {
@@ -42,8 +43,11 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <div className={`${container} border-t border-line py-5 text-[13px] text-muted`}>
-        © <Year /> {property.name} · Kingston, Jamaica
+      <div className={`${container} flex flex-col gap-2 border-t border-line py-5 text-[13px] text-muted md:flex-row md:items-center md:justify-between`}>
+        <span>
+          © <Year /> {property.name} · Kingston, Jamaica
+        </span>
+        <UnitSwitch />
       </div>
     </footer>
   );

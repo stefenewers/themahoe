@@ -1,0 +1,781 @@
+{
+  "importedAt": "2026-12-23T18:13:20.447Z",
+  "photos": {
+    "king-suite-mountain-views": {
+      "src": "/images/listing/king-suite-mountain-views.jpg",
+      "height": 958,
+      "width": 1440,
+      "alt": "King suite with mountain views, blackout blinds and an en-suite"
+    },
+    "shared-rooftop-pool-blue": {
+      "src": "/images/listing/shared-rooftop-pool-blue.jpg",
+      "height": 1080,
+      "width": 1440,
+      "alt": "Shared rooftop pool with Blue Mountain views, open 24 hours"
+    },
+    "bright-living-room-high": {
+      "src": "/images/listing/bright-living-room-high.jpg",
+      "height": 938,
+      "width": 1440,
+      "alt": "Bright living room with high ceilings and a massive 10-foot sofa"
+    },
+    "view-from-balcony-liguanea": {
+      "src": "/images/listing/view-from-balcony-liguanea.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "The view from your balcony: Liguanea and the Blue Mountains"
+    },
+    "fully-equipped-kitchen-island": {
+      "src": "/images/listing/fully-equipped-kitchen-island.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Fully equipped kitchen with island seating"
+    },
+    "second-bedroom-two-twin": {
+      "src": "/images/listing/second-bedroom-two-twin.jpg",
+      "height": 961,
+      "width": 1440,
+      "alt": "Second bedroom with two Twin XL beds and a Smart TV"
+    },
+    "en-suite-bathroom-king": {
+      "src": "/images/listing/en-suite-bathroom-king.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "En-suite bathroom in the king suite"
+    },
+    "private-balcony-bistro-set": {
+      "src": "/images/listing/private-balcony-bistro-set.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Private balcony with a bistro set, made for sunrise coffee"
+    },
+    "air-conditioned-living-room": {
+      "src": "/images/listing/air-conditioned-living-room.jpg",
+      "height": 1920,
+      "width": 1440,
+      "alt": "Air-conditioned living room with a 55-inch Smart TV"
+    },
+    "second-full-bathroom-just": {
+      "src": "/images/listing/second-full-bathroom-just.jpg",
+      "height": 1906,
+      "width": 1440,
+      "alt": "Second full bathroom, just outside the second bedroom"
+    },
+    "king-bed-soft-linens": {
+      "src": "/images/listing/king-bed-soft-linens.jpg",
+      "height": 2147,
+      "width": 1440,
+      "alt": "King bed with soft linens, Smart TV and blackout blinds"
+    },
+    "king-bed-soft-linens-2": {
+      "src": "/images/listing/king-bed-soft-linens-2.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "King bed with soft linens, Smart TV and blackout blinds"
+    },
+    "king-bed-soft-linens-3": {
+      "src": "/images/listing/king-bed-soft-linens-3.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "King bed with soft linens, Smart TV and blackout blinds"
+    },
+    "king-bed-soft-linens-4": {
+      "src": "/images/listing/king-bed-soft-linens-4.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "King bed with soft linens, Smart TV and blackout blinds"
+    },
+    "two-twin-xl-beds": {
+      "src": "/images/listing/two-twin-xl-beds.jpg",
+      "height": 1080,
+      "width": 1440,
+      "alt": "Two Twin XL beds, great for kids or friends"
+    },
+    "swim-view-over-kingston": {
+      "src": "/images/listing/swim-view-over-kingston.jpg",
+      "height": 1872,
+      "width": 1440,
+      "alt": "Swim with a view over Kingston and the hills"
+    },
+    "rooftop-walking-trail-views": {
+      "src": "/images/listing/rooftop-walking-trail-views.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "The rooftop walking trail, with views to the Blue Mountains"
+    },
+    "rooftop-views-over-kingston": {
+      "src": "/images/listing/rooftop-views-over-kingston.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Rooftop views over Kingston to the Blue Mountains"
+    },
+    "rooftop-views-over-kingston-2": {
+      "src": "/images/listing/rooftop-views-over-kingston-2.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Rooftop views over Kingston to the Blue Mountains"
+    },
+    "rooftop-views-over-kingston-3": {
+      "src": "/images/listing/rooftop-views-over-kingston-3.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Rooftop views over Kingston to the Blue Mountains"
+    },
+    "modern-appliances-full-size": {
+      "src": "/images/listing/modern-appliances-full-size.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Modern appliances, a full-size fridge and a freezer stocked with ice"
+    },
+    "coffee-pods-teas-electrolytes": {
+      "src": "/images/listing/coffee-pods-teas-electrolytes.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Coffee pods, teas, electrolytes and vitamin C, all ready for you"
+    },
+    "55-inch-smart-tv": {
+      "src": "/images/listing/55-inch-smart-tv.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "55-inch Smart TV and a shelf of books by Jamaican authors"
+    },
+    "55-inch-smart-tv-2": {
+      "src": "/images/listing/55-inch-smart-tv-2.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "55-inch Smart TV and a shelf of books by Jamaican authors"
+    },
+    "55-inch-smart-tv-3": {
+      "src": "/images/listing/55-inch-smart-tv-3.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "55-inch Smart TV and a shelf of books by Jamaican authors"
+    },
+    "board-games-books-coffee": {
+      "src": "/images/listing/board-games-books-coffee.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Board games, books and coffee-table reads for slow evenings"
+    },
+    "board-games-books-coffee-2": {
+      "src": "/images/listing/board-games-books-coffee-2.jpg",
+      "height": 2161,
+      "width": 1440,
+      "alt": "Board games, books and coffee-table reads for slow evenings"
+    },
+    "board-games-books-coffee-3": {
+      "src": "/images/listing/board-games-books-coffee-3.jpg",
+      "height": 2161,
+      "width": 1440,
+      "alt": "Board games, books and coffee-table reads for slow evenings"
+    },
+    "board-games-books-coffee-4": {
+      "src": "/images/listing/board-games-books-coffee-4.jpg",
+      "height": 1799,
+      "width": 1440,
+      "alt": "Board games, books and coffee-table reads for slow evenings"
+    },
+    "board-games-books-coffee-5": {
+      "src": "/images/listing/board-games-books-coffee-5.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Board games, books and coffee-table reads for slow evenings"
+    },
+    "reading-chair-window-king": {
+      "src": "/images/listing/reading-chair-window-king.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Reading chair by the window in the king suite"
+    },
+    "plenty-closet-space-luggage": {
+      "src": "/images/listing/plenty-closet-space-luggage.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Plenty of closet space, luggage stand and in-room safe"
+    },
+    "photo": {
+      "src": "/images/listing/photo.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": ""
+    },
+    "makeup-cloths-thoughtful-extras": {
+      "src": "/images/listing/makeup-cloths-thoughtful-extras.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Makeup cloths and thoughtful extras in every room"
+    },
+    "room-safe-valuables": {
+      "src": "/images/listing/room-safe-valuables.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "In-room safe for your valuables"
+    },
+    "reading-chair-window-king-2": {
+      "src": "/images/listing/reading-chair-window-king-2.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Reading chair by the window in the king suite"
+    },
+    "hair-dryer-toiletries-makeup": {
+      "src": "/images/listing/hair-dryer-toiletries-makeup.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Hair dryer, toiletries and makeup cloths in the en-suite"
+    },
+    "hair-dryer-toiletries-makeup-2": {
+      "src": "/images/listing/hair-dryer-toiletries-makeup-2.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Hair dryer, toiletries and makeup cloths in the en-suite"
+    },
+    "hair-dryer-toiletries-makeup-3": {
+      "src": "/images/listing/hair-dryer-toiletries-makeup-3.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Hair dryer, toiletries and makeup cloths in the en-suite"
+    },
+    "hair-dryer-toiletries-makeup-4": {
+      "src": "/images/listing/hair-dryer-toiletries-makeup-4.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Hair dryer, toiletries and makeup cloths in the en-suite"
+    },
+    "hair-dryer-toiletries-makeup-5": {
+      "src": "/images/listing/hair-dryer-toiletries-makeup-5.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Hair dryer, toiletries and makeup cloths in the en-suite"
+    },
+    "hair-dryer-toiletries-makeup-6": {
+      "src": "/images/listing/hair-dryer-toiletries-makeup-6.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Hair dryer, toiletries and makeup cloths in the en-suite"
+    },
+    "shower-second-full-bathroom": {
+      "src": "/images/listing/shower-second-full-bathroom.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Shower in the second full bathroom"
+    },
+    "unit-washer-dryer-iron": {
+      "src": "/images/listing/unit-washer-dryer-iron.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "In-unit washer and dryer; iron and board in the laundry closet"
+    },
+    "laundry-supplies-qr-link": {
+      "src": "/images/listing/laundry-supplies-qr-link.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Laundry supplies, with a QR link to our laundry guide"
+    },
+    "secure-gated-building-24": {
+      "src": "/images/listing/secure-gated-building-24.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Secure, gated building with 24/7 security"
+    },
+    "secure-gated-building-24-2": {
+      "src": "/images/listing/secure-gated-building-24-2.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Secure, gated building with 24/7 security"
+    },
+    "secure-gated-building-24-3": {
+      "src": "/images/listing/secure-gated-building-24-3.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Secure, gated building with 24/7 security"
+    },
+    "assigned-basement-parking-space": {
+      "src": "/images/listing/assigned-basement-parking-space.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "Your assigned basement parking space, with an elevator to the 5th floor"
+    },
+    "private-airport-transfers-available": {
+      "src": "/images/listing/private-airport-transfers-available.jpg",
+      "height": 1799,
+      "width": 1440,
+      "alt": "Private airport transfers available by advance reservation"
+    },
+    "covered-walkway-on-shared": {
+      "src": "/images/listing/covered-walkway-on-shared.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Covered walkway on the shared rooftop"
+    },
+    "covered-walkway-on-shared-2": {
+      "src": "/images/listing/covered-walkway-on-shared-2.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Covered walkway on the shared rooftop"
+    },
+    "hallway-from-kitchen-bedrooms": {
+      "src": "/images/listing/hallway-from-kitchen-bedrooms.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "Hallway from the kitchen to the bedrooms"
+    },
+    "photo-2": {
+      "src": "/images/listing/photo-2.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": ""
+    },
+    "king-suite-mountain-views-2": {
+      "src": "/images/listing/king-suite-mountain-views-2.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Your king suite with mountain views, blackout blinds and an en-suite"
+    },
+    "swim-view-over-kingston-2": {
+      "src": "/images/listing/swim-view-over-kingston-2.jpg",
+      "height": 1869,
+      "width": 1440,
+      "alt": "Swim with a view over Kingston and the hills"
+    },
+    "modern-appliances-full-size-2": {
+      "src": "/images/listing/modern-appliances-full-size-2.jpg",
+      "height": 960,
+      "width": 1440,
+      "alt": "Modern appliances, a full-size fridge and a freezer stocked with ice"
+    },
+    "55-inch-smart-tv-4": {
+      "src": "/images/listing/55-inch-smart-tv-4.jpg",
+      "height": 1800,
+      "width": 1440,
+      "alt": "55-inch Smart TV and a shelf of books by Jamaican authors"
+    },
+    "en-suite-hair-dryer": {
+      "src": "/images/listing/en-suite-hair-dryer.jpg",
+      "height": 2160,
+      "width": 1440,
+      "alt": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+    }
+  },
+  "units": {
+    "2br": [
+      {
+        "id": "king-suite-mountain-views",
+        "caption": "King suite with mountain views, blackout blinds and an en-suite"
+      },
+      {
+        "id": "shared-rooftop-pool-blue",
+        "caption": "Shared rooftop pool with Blue Mountain views, open 24 hours"
+      },
+      {
+        "id": "bright-living-room-high",
+        "caption": "Bright living room with high ceilings and a massive 10-foot sofa"
+      },
+      {
+        "id": "view-from-balcony-liguanea",
+        "caption": "The view from your balcony: Liguanea and the Blue Mountains"
+      },
+      {
+        "id": "fully-equipped-kitchen-island",
+        "caption": "Fully equipped kitchen with island seating"
+      },
+      {
+        "id": "second-bedroom-two-twin",
+        "caption": "Second bedroom with two Twin XL beds and a Smart TV"
+      },
+      {
+        "id": "en-suite-bathroom-king",
+        "caption": "En-suite bathroom in the king suite"
+      },
+      {
+        "id": "private-balcony-bistro-set",
+        "caption": "Private balcony with a bistro set, made for sunrise coffee"
+      },
+      {
+        "id": "air-conditioned-living-room",
+        "caption": "Air-conditioned living room with a 55-inch Smart TV"
+      },
+      {
+        "id": "second-full-bathroom-just",
+        "caption": "Second full bathroom, just outside the second bedroom"
+      },
+      {
+        "id": "king-bed-soft-linens",
+        "caption": "King bed with soft linens, Smart TV and blackout blinds"
+      },
+      {
+        "id": "king-bed-soft-linens-2",
+        "caption": "King bed with soft linens, Smart TV and blackout blinds"
+      },
+      {
+        "id": "king-bed-soft-linens-3",
+        "caption": "King bed with soft linens, Smart TV and blackout blinds"
+      },
+      {
+        "id": "king-bed-soft-linens-4",
+        "caption": "King bed with soft linens, Smart TV and blackout blinds"
+      },
+      {
+        "id": "two-twin-xl-beds",
+        "caption": "Two Twin XL beds, great for kids or friends"
+      },
+      {
+        "id": "swim-view-over-kingston",
+        "caption": "Swim with a view over Kingston and the hills"
+      },
+      {
+        "id": "rooftop-walking-trail-views",
+        "caption": "The rooftop walking trail, with views to the Blue Mountains"
+      },
+      {
+        "id": "rooftop-views-over-kingston",
+        "caption": "Rooftop views over Kingston to the Blue Mountains"
+      },
+      {
+        "id": "rooftop-views-over-kingston-2",
+        "caption": "Rooftop views over Kingston to the Blue Mountains"
+      },
+      {
+        "id": "rooftop-views-over-kingston-3",
+        "caption": "Rooftop views over Kingston to the Blue Mountains"
+      },
+      {
+        "id": "modern-appliances-full-size",
+        "caption": "Modern appliances, a full-size fridge and a freezer stocked with ice"
+      },
+      {
+        "id": "coffee-pods-teas-electrolytes",
+        "caption": "Coffee pods, teas, electrolytes and vitamin C, all ready for you"
+      },
+      {
+        "id": "55-inch-smart-tv",
+        "caption": "55-inch Smart TV and a shelf of books by Jamaican authors"
+      },
+      {
+        "id": "55-inch-smart-tv-2",
+        "caption": "55-inch Smart TV and a shelf of books by Jamaican authors"
+      },
+      {
+        "id": "55-inch-smart-tv-3",
+        "caption": "55-inch Smart TV and a shelf of books by Jamaican authors"
+      },
+      {
+        "id": "board-games-books-coffee",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee-2",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee-3",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee-4",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee-5",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "reading-chair-window-king",
+        "caption": "Reading chair by the window in the king suite"
+      },
+      {
+        "id": "plenty-closet-space-luggage",
+        "caption": "Plenty of closet space, luggage stand and in-room safe"
+      },
+      {
+        "id": "photo",
+        "caption": ""
+      },
+      {
+        "id": "makeup-cloths-thoughtful-extras",
+        "caption": "Makeup cloths and thoughtful extras in every room"
+      },
+      {
+        "id": "room-safe-valuables",
+        "caption": "In-room safe for your valuables"
+      },
+      {
+        "id": "reading-chair-window-king-2",
+        "caption": "Reading chair by the window in the king suite"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup",
+        "caption": "Hair dryer, toiletries and makeup cloths in the en-suite"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-2",
+        "caption": "Hair dryer, toiletries and makeup cloths in the en-suite"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-3",
+        "caption": "Hair dryer, toiletries and makeup cloths in the en-suite"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-4",
+        "caption": "Hair dryer, toiletries and makeup cloths in the en-suite"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-5",
+        "caption": "Hair dryer, toiletries and makeup cloths in the en-suite"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-6",
+        "caption": "Hair dryer, toiletries and makeup cloths in the en-suite"
+      },
+      {
+        "id": "shower-second-full-bathroom",
+        "caption": "Shower in the second full bathroom"
+      },
+      {
+        "id": "unit-washer-dryer-iron",
+        "caption": "In-unit washer and dryer; iron and board in the laundry closet"
+      },
+      {
+        "id": "laundry-supplies-qr-link",
+        "caption": "Laundry supplies, with a QR link to our laundry guide"
+      },
+      {
+        "id": "secure-gated-building-24",
+        "caption": "Secure, gated building with 24/7 security"
+      },
+      {
+        "id": "secure-gated-building-24-2",
+        "caption": "Secure, gated building with 24/7 security"
+      },
+      {
+        "id": "secure-gated-building-24-3",
+        "caption": "Secure, gated building with 24/7 security"
+      },
+      {
+        "id": "assigned-basement-parking-space",
+        "caption": "Your assigned basement parking space, with an elevator to the 5th floor"
+      },
+      {
+        "id": "private-airport-transfers-available",
+        "caption": "Private airport transfers available by advance reservation"
+      },
+      {
+        "id": "covered-walkway-on-shared",
+        "caption": "Covered walkway on the shared rooftop"
+      },
+      {
+        "id": "covered-walkway-on-shared-2",
+        "caption": "Covered walkway on the shared rooftop"
+      },
+      {
+        "id": "hallway-from-kitchen-bedrooms",
+        "caption": "Hallway from the kitchen to the bedrooms"
+      },
+      {
+        "id": "photo-2",
+        "caption": ""
+      }
+    ],
+    "1br": [
+      {
+        "id": "king-bed-soft-linens-4",
+        "caption": "King bed with soft linens, Smart TV and blackout blinds"
+      },
+      {
+        "id": "shared-rooftop-pool-blue",
+        "caption": "Shared rooftop pool with Blue Mountain views, open 24 hours"
+      },
+      {
+        "id": "en-suite-bathroom-king",
+        "caption": "Private en-suite bathroom attached to the king bedroom"
+      },
+      {
+        "id": "bright-living-room-high",
+        "caption": "Bright living room with high ceilings and a massive 10-foot sofa"
+      },
+      {
+        "id": "view-from-balcony-liguanea",
+        "caption": "The view from your balcony: Liguanea and the Blue Mountains"
+      },
+      {
+        "id": "fully-equipped-kitchen-island",
+        "caption": "Fully equipped kitchen with island seating"
+      },
+      {
+        "id": "king-suite-mountain-views-2",
+        "caption": "Your king suite with mountain views, blackout blinds and an en-suite"
+      },
+      {
+        "id": "king-bed-soft-linens-2",
+        "caption": "Smart TV, reading chair and luggage stand in the suite"
+      },
+      {
+        "id": "private-balcony-bistro-set",
+        "caption": "Private balcony with a bistro set, made for sunrise coffee"
+      },
+      {
+        "id": "photo",
+        "caption": "Hallway: the second bedroom and bathroom stay locked on 1BR stays"
+      },
+      {
+        "id": "air-conditioned-living-room",
+        "caption": "Air-conditioned living room with a 55-inch Smart TV"
+      },
+      {
+        "id": "king-bed-soft-linens",
+        "caption": "King bed with soft linens, Smart TV and blackout blinds"
+      },
+      {
+        "id": "king-bed-soft-linens-3",
+        "caption": "King bed with soft linens, Smart TV and blackout blinds"
+      },
+      {
+        "id": "plenty-closet-space-luggage",
+        "caption": "Plenty of closet space, luggage stand and in-room safe"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-4",
+        "caption": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-2",
+        "caption": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup",
+        "caption": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-6",
+        "caption": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+      },
+      {
+        "id": "swim-view-over-kingston-2",
+        "caption": "Swim with a view over Kingston and the hills"
+      },
+      {
+        "id": "rooftop-walking-trail-views",
+        "caption": "The rooftop walking trail, with views to the Blue Mountains"
+      },
+      {
+        "id": "rooftop-views-over-kingston",
+        "caption": "Rooftop views over Kingston to the Blue Mountains"
+      },
+      {
+        "id": "rooftop-views-over-kingston-2",
+        "caption": "Rooftop views over Kingston to the Blue Mountains"
+      },
+      {
+        "id": "rooftop-views-over-kingston-3",
+        "caption": "Rooftop views over Kingston to the Blue Mountains"
+      },
+      {
+        "id": "modern-appliances-full-size-2",
+        "caption": "Modern appliances, a full-size fridge and a freezer stocked with ice"
+      },
+      {
+        "id": "coffee-pods-teas-electrolytes",
+        "caption": "Coffee pods, teas, electrolytes and vitamin C, all ready for you"
+      },
+      {
+        "id": "55-inch-smart-tv",
+        "caption": "55-inch Smart TV and a shelf of books by Jamaican authors"
+      },
+      {
+        "id": "55-inch-smart-tv-3",
+        "caption": "55-inch Smart TV and a shelf of books by Jamaican authors"
+      },
+      {
+        "id": "55-inch-smart-tv-4",
+        "caption": "55-inch Smart TV and a shelf of books by Jamaican authors"
+      },
+      {
+        "id": "board-games-books-coffee-2",
+        "caption": "Board games and books by Jamaican authors for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee-3",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee-4",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "board-games-books-coffee-5",
+        "caption": "Board games, books and coffee-table reads for slow evenings"
+      },
+      {
+        "id": "reading-chair-window-king",
+        "caption": ""
+      },
+      {
+        "id": "room-safe-valuables",
+        "caption": "In-room safe for your valuables"
+      },
+      {
+        "id": "reading-chair-window-king-2",
+        "caption": ""
+      },
+      {
+        "id": "hair-dryer-toiletries-makeup-3",
+        "caption": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+      },
+      {
+        "id": "makeup-cloths-thoughtful-extras",
+        "caption": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+      },
+      {
+        "id": "en-suite-hair-dryer",
+        "caption": "En-suite with hair dryer, toiletries, makeup cloths and first aid kit"
+      },
+      {
+        "id": "unit-washer-dryer-iron",
+        "caption": "In-unit washer and dryer; iron and board in the laundry closet"
+      },
+      {
+        "id": "laundry-supplies-qr-link",
+        "caption": "Laundry supplies, with a QR link to our laundry guide"
+      },
+      {
+        "id": "secure-gated-building-24",
+        "caption": "Secure, gated building with 24/7 security"
+      },
+      {
+        "id": "secure-gated-building-24-2",
+        "caption": "Secure, gated building with 24/7 security"
+      },
+      {
+        "id": "secure-gated-building-24-3",
+        "caption": "Quiet corridor on the 5th floor of a secure, gated building"
+      },
+      {
+        "id": "assigned-basement-parking-space",
+        "caption": "Your assigned basement parking space, with an elevator to the 5th floor"
+      },
+      {
+        "id": "private-airport-transfers-available",
+        "caption": "Private airport transfers available by advance reservation"
+      },
+      {
+        "id": "covered-walkway-on-shared",
+        "caption": "Covered walkway on the shared rooftop"
+      },
+      {
+        "id": "covered-walkway-on-shared-2",
+        "caption": "Covered walkway on the shared rooftop"
+      },
+      {
+        "id": "hallway-from-kitchen-bedrooms",
+        "caption": "Hallway from the kitchen to the bedrooms"
+      },
+      {
+        "id": "photo-2",
+        "caption": ""
+      }
+    ]
+  }
+}

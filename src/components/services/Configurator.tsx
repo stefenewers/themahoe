@@ -62,6 +62,12 @@ export function Configurator({
             </>
           )}
         </div>
+        {!live && (
+          <p className="mt-3 rounded-xl bg-surface p-3.5 text-[14px] leading-snug text-muted">
+            <span className="font-semibold text-ink">Want it for this stay?</span> Message us in the{" "}
+            {platformName(source) === "Airbnb" ? "Airbnb app" : "messaging thread for your booking"} and we&rsquo;ll arrange it. Online requests open soon.
+          </p>
+        )}
 
         <fieldset className="mt-5">
           <legend className="sr-only">Choose an option</legend>
@@ -158,18 +164,11 @@ export function Configurator({
           {addLabel}
         </button>
 
-        <p className="mt-4 text-[13px] leading-snug text-muted">
-          {live ? (
-            <>
-              <span className="font-semibold text-ink">{modeCopy[mode].title}.</span> {modeCopy[mode].body(platformName(source))}
-            </>
-          ) : (
-            <>
-              <span className="font-semibold text-ink">Online requests are coming soon.</span> For now, message us in the{" "}
-              {platformName(source) === "Airbnb" ? "Airbnb app" : "messaging thread for your booking"} and we&rsquo;ll arrange it for you.
-            </>
-          )}
-        </p>
+        {live && (
+          <p className="mt-4 text-[13px] leading-snug text-muted">
+            <span className="font-semibold text-ink">{modeCopy[mode].title}.</span> {modeCopy[mode].body(platformName(source))}
+          </p>
+        )}
       </div>
 
       {/* Phones: reserve-style bottom bar */}
@@ -178,7 +177,7 @@ export function Configurator({
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="truncate text-[16px] font-semibold">{live ? priceLabel : option.label}</p>
-            <p className="truncate text-[13px] text-muted">{live ? option.label : "Online requests open soon"}</p>
+            <p className="truncate text-[13px] text-muted">{live ? option.label : "Message us to arrange"}</p>
           </div>
           <button type="button" onClick={add} disabled={!live} className={`${btn.primary} shrink-0 py-3`}>
             {addLabel}

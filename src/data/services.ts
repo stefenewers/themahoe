@@ -11,7 +11,7 @@ export const services: Service[] = [
     title: "Fridge stocked on arrival",
     tagline: "Walk in to breakfast, snacks and cold drinks",
     group: "arrival",
-    image: photo("kitchen-1"),
+    image: photo("modern-appliances-full-size"),
     description: [
       "Skip the supermarket run after your flight. We shop at a local supermarket and have everything put away before you arrive.",
       "Choose a ready-made pack or send us your own list. Receipts are included, so you only pay for what we buy plus a small service fee.",
@@ -31,7 +31,7 @@ export const services: Service[] = [
     title: "Private airport transfer",
     tagline: "A driver waiting at arrivals, straight to the gate",
     group: "arrival",
-    image: photo("building-1"),
+    image: photo("private-airport-transfers-available"),
     description: [
       "A vetted private driver meets you at Norman Manley International (KIN) and drives you directly to The Onyx. At the gate, every guest checks in with security, who confirm your names against the list you sent us before arrival.",
       "Air-conditioned vehicle, luggage help, and local tips on the way in.",
@@ -51,7 +51,7 @@ export const services: Service[] = [
     title: "Early check-in or late check-out",
     tagline: "More time to settle in or slow down",
     group: "arrival",
-    image: photo("primary-1"),
+    image: photo("king-suite-mountain-views"),
     description: [
       "Standard check-in is {{checkin_time}} and check-out is {{checkout_time}}. When the calendar and cleaning schedule allow, we're happy to give you more time.",
       "Send a request and we'll confirm as early as we can, usually the day before.",
@@ -70,7 +70,7 @@ export const services: Service[] = [
     title: "Mid-stay housekeeping",
     tagline: "Fresh linens, towels and a full refresh",
     group: "during",
-    image: photo("primary-2"),
+    image: photo("king-bed-soft-linens"),
     description: [
       "Our housekeeping team changes the linens and towels, cleans the kitchen and bathrooms, and takes out the trash.",
       "Staying more than 7 nights? Housekeeping is complimentary, and we'll message you to pick a day.",
@@ -89,7 +89,7 @@ export const services: Service[] = [
     title: "Private chef at home",
     tagline: "Jamaican or international dinner, cooked in your kitchen",
     group: "during",
-    image: photo("kitchen-2"),
+    image: photo("fully-equipped-kitchen-island"),
     description: [
       "Celebrate with a private dinner in the apartment: jerk lobster, curry goat, fresh fish or a menu built around you.",
       "Tell us the date, party size and any dietary needs. We'll connect you with a chef we trust and coordinate building access.",
@@ -115,7 +115,7 @@ export const services: Service[] = [
     title: "Celebration setup",
     tagline: "Balloons, flowers and cake waiting when you walk in",
     group: "during",
-    image: photo("balcony-1"),
+    image: photo("private-balcony-bistro-set"),
     description: [
       "Birthday, anniversary or proposal? Our local partners create room styling, balloon installations, florals and custom cakes.",
       "Book with them directly, then send us a request so we can let the setup team into the building.",
@@ -166,7 +166,7 @@ export const services: Service[] = [
     title: "Rooftop time request",
     tagline: "A quiet sunset swim or photos with the Blue Mountains",
     group: "during",
-    image: photo("rooftop-1"),
+    image: photo("swim-view-over-kingston"),
     description: [
       "The rooftop pool, gym and walking trail are shared with residents and open to you throughout your stay.",
       "Planning photos or a small, quiet moment up there? Send a request and we'll check with building management first.",
@@ -182,7 +182,7 @@ export const services: Service[] = [
     title: "Thank the team",
     tagline: "Leave a tip for the housekeepers who looked after you",
     group: "thanks",
-    image: photo("details-2"),
+    image: photo("makeup-cloths-thoughtful-extras"),
     description: [
       "Our housekeepers take care of every detail of your stay. If they made it special, you can leave a tip. It's entirely optional.",
     ],

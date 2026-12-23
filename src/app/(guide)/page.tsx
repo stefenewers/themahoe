@@ -19,8 +19,9 @@ import { CoverCard, PlaceCard, type PlaceCardData } from "@/components/guide/Car
 import { ShareButton } from "@/components/ShareButton";
 import { Footer } from "@/components/Footer";
 import { btn, container } from "@/components/ui";
-import { directionsUrl, property } from "@/config/property";
+import { directionsUrl, property, units, type Unit } from "@/config/property";
 import { heroPhotos } from "@/data/property-photos";
+import { UnitOnly } from "@/components/unit/UnitOnly";
 import { services } from "@/data/services";
 import {
   categoryCover,
@@ -31,6 +32,8 @@ import {
   getLocalArea,
   toPlaceCard,
 } from "@/lib/guidebook";
+
+const unitList = Object.keys(units) as Unit[];
 
 function featuredPlaces(): PlaceCardData[] {
   const local = getLocalArea();
@@ -60,7 +63,11 @@ export default function HomePage() {
 
       <div className="lg:pt-6">
         <div className="flex flex-col lg:mx-auto lg:w-full lg:max-w-[1120px] lg:px-10">
-          <HeroGallery photos={heroPhotos} />
+          {unitList.map((u) => (
+            <UnitOnly key={u} unit={u}>
+              <HeroGallery photos={heroPhotos(u)} />
+            </UnitOnly>
+          ))}
           {/* Title (above the mosaic on desktop, below the carousel on phones) */}
           <div className="relative z-10 -mt-6 rounded-t-[28px] bg-white px-6 pt-7 md:px-10 lg:order-first lg:mt-0 lg:rounded-none lg:px-0 lg:pb-6 lg:pt-0">
             <div className="flex items-start justify-between gap-4">
@@ -74,7 +81,13 @@ export default function HomePage() {
                 <ShareButton variant="pill" />
               </div>
             </div>
-            <p className="mt-1.5 text-[15px] text-muted">{property.facts.join(" · ")}</p>
+            <p className="mt-1.5 text-[15px] text-muted">
+              {unitList.map((u) => (
+                <UnitOnly key={u} unit={u} inline>
+                  {units[u].facts.join(" · ")}
+                </UnitOnly>
+              ))}
+            </p>
           </div>
         </div>
 

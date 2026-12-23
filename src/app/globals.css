@@ -71,22 +71,31 @@ body {
 }
 
 /* Scroll rails */
-.rail {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 24px;
-  padding-inline: 24px;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.rail::-webkit-scrollbar {
-  display: none;
-}
-.rail > * {
-  scroll-snap-align: start;
-  flex-shrink: 0;
+/* Layered so Tailwind utilities (e.g. lg:grid, lg:px-0) can override the rail on wider screens. */
+@layer components {
+  .rail {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    padding-inline: 24px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  @media (min-width: 48rem) {
+    .rail {
+      scroll-padding-inline: 40px;
+      padding-inline: 40px;
+    }
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
 }
 .no-scrollbar {
   scrollbar-width: none;
@@ -104,6 +113,12 @@ body {
 }
 
 /* ---------- OTA compliance (?source=airbnb hides "Book Again") ---------- */
+/* Unit (two-bedroom default / one-bedroom): both versions are prerendered, one is hidden. */
+html:not([data-unit="1br"]) [data-only-unit="1br"],
+html[data-unit="1br"] [data-only-unit="2br"] {
+  display: none !important;
+}
+
 html[data-source="airbnb"] [data-hide-for~="airbnb"] {
   display: none !important;
 }

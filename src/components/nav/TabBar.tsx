@@ -6,7 +6,7 @@ import { tabs, type TabItem } from "@/config/navigation";
 import { tabIcons } from "../icons";
 
 export const isTabActive = (tab: TabItem, pathname: string) =>
-  tab.href === "/" ? pathname === "/" : tab.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+  tab.href === "/" ? tab.match.includes(pathname) : tab.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
 
 /** Phones & tablets: white bottom bar, Airbnb-style. Hidden on desktop (TopNav takes over). */
 export function TabBar() {

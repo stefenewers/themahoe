@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Car, MapPin, Navigation } from "lucide-react";
 import { Morph, PageTransition } from "@/components/PageTransition";
 import { PageHeader } from "@/components/nav/PageHeader";
+import { Crumbs } from "@/components/nav/Crumbs";
 import { PhotoFrame, PlaceCard, shortDistance } from "@/components/guide/Cards";
 import { PlaceActions } from "@/components/guide/PlaceActions";
 import { TopicBody } from "@/components/guide/TopicBody";
@@ -54,17 +55,7 @@ export default async function PlacePage({ params }: PageProps<"/info/[category]/
       <PageHeader backHref={subcategoryHref(category, sub)} share={topic.title} overlay />
 
       <div className="lg:mx-auto lg:max-w-[1120px] lg:px-10 lg:pt-8">
-        <nav aria-label="Breadcrumb" className="mb-4 hidden text-[14px] text-muted lg:block">
-          <Link href={categoryHref(category)} className="hover:text-ink hover:underline">
-            {category.title}
-          </Link>
-          <span className="mx-2" aria-hidden>
-            ›
-          </span>
-          <Link href={subcategoryHref(category, sub)} className="hover:text-ink hover:underline">
-            {sub.title}
-          </Link>
-        </nav>
+        <Crumbs trail={[{ href: "/info", label: "Guide" }, { href: categoryHref(category), label: category.title }, { href: subcategoryHref(category, sub), label: sub.title }]} />
         <Morph name={`place-${topic.id}`}>
           <div>
             <PhotoFrame

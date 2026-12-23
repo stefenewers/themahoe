@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Info } from "lucide-react";
 import { PageTransition } from "@/components/PageTransition";
 import { PageHeader } from "@/components/nav/PageHeader";
+import { Crumbs } from "@/components/nav/Crumbs";
 import { PhotoFrame } from "@/components/guide/Cards";
 import { Divider } from "@/components/home/Sections";
 import { Footer } from "@/components/Footer";
@@ -46,11 +46,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <PageHeader backHref="/services" share={service.title} overlay />
 
       <div className="lg:mx-auto lg:max-w-[1120px] lg:px-10 lg:pt-8">
-        <nav aria-label="Breadcrumb" className="mb-4 hidden text-[14px] text-muted lg:block">
-          <Link href="/services" className="hover:text-ink hover:underline">
-            Extras
-          </Link>
-        </nav>
+        <Crumbs trail={[{ href: "/services", label: "Extras" }]} />
         <PhotoFrame
           image={service.image}
           aspect="aspect-[4/3] md:aspect-[16/9] lg:aspect-[21/9]"
