@@ -1,0 +1,153 @@
+/* Print / PDF view (also readable on screen) */
+.print-doc {
+  min-height: 100dvh;
+}
+.print-cover {
+  position: relative;
+  height: 70vh;
+  min-height: 420px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+.print-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.print-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.32);
+}
+.print-cover-text {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+}
+.print-toc,
+.print-category {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+.print-cat-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-mocha);
+  border-bottom: 2px solid var(--color-taupe);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+.print-sub-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 28px 0 12px;
+}
+.print-topic {
+  margin-bottom: 26px;
+}
+.print-topic-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.print-photo {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.print-place {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.print-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px;
+  border-top: 1px solid #ddd;
+  font-size: 12px;
+  color: var(--color-muted);
+  text-align: center;
+}
+.print-doc .yt-lite {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm 18mm;
+    /* Property footer on every page (Chrome/Edge page-margin boxes). */
+    @bottom-center {
+      content: "The Mahoe · Unit 501, The Onyx, 22 Wellington Dr, Kingston 6, Jamaica";
+      font-family: sans-serif;
+      font-size: 8pt;
+      color: #8e766c;
+    }
+    @bottom-right {
+      content: counter(page);
+      font-family: sans-serif;
+      font-size: 8pt;
+      color: #8e766c;
+    }
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-cover {
+    height: 250mm;
+    min-height: 0;
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-toc {
+    break-after: page;
+    padding-top: 0;
+  }
+  .print-category {
+    break-before: page;
+    padding: 0;
+  }
+  .print-topic,
+  .print-photo,
+  .topic-body h1,
+  .topic-body h2,
+  .topic-body h3 {
+    break-inside: avoid;
+  }
+  .topic-body h1,
+  .topic-body h2,
+  .topic-body h3,
+  .print-topic-title,
+  .print-sub-title {
+    break-after: avoid;
+  }
+  .topic-body {
+    font-size: 11pt;
+  }
+  .print-photo {
+    max-height: 70mm;
+  }
+  .topic-body a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    font-weight: 400;
+    color: #666;
+    word-break: break-all;
+  }
+  .print-footer {
+    break-before: avoid;
+  }
+}

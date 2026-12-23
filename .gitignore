@@ -1,0 +1,26 @@
+# Raw source exports — contain the plaintext Wi-Fi password. NEVER commit.
+/audit-bundle/
+*.zip
+touchstay-public-api.json
+touchstay-content-normalized.json
+touchstay-guide.pdf
+CLAUDE_CODE_PROMPT.md
+
+# deps / build
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# env
+.env
+.env*.local
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-desk: 75rem; /* 1200px: two-pane desktop layout */
+
+  --color-taupe: #aa9586; /* bottom tab bar */
+  --color-mocha: #8e766c; /* header bar, icons */
+  --color-teal: #3ed9cb; /* accent */
+  --color-page: #f3f3f3;
+  --color-ink: #303133;
+  --color-muted: #6b6d70;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 0 5px 1px rgb(0 0 0 / 0.1);
+  --radius-card: 4px;
+}
+
+:root {
+  --tabbar-h: 70px;
+  --header-h: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar-total: calc(var(--tabbar-h) + var(--safe-bottom));
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+/* ---------- OTA compliance (?source=airbnb hides "Book Again") ---------- */
+html[data-source="airbnb"] [data-hide-for~="airbnb"] {
+  display: none !important;
+}
+[data-show-for] {
+  display: none;
+}
+html[data-source="airbnb"] [data-show-for~="airbnb"] {
+  display: block;
+}
+
+/* ---------- Desktop dotted background ---------- */
+@media (min-width: 75rem) {
+  .dotted-bg {
+    background-color: var(--color-page);
+    background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+}
+
+/* ---------- Topic rich text ---------- */
+.topic-body {
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.topic-body > * + * {
+  margin-top: 0.75rem;
+}
+.topic-body h1 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.topic-body h2 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin-top: 1.25rem;
+}
+.topic-body h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+.topic-body h1:first-child,
+.topic-body h2:first-child,
+.topic-body h3:first-child {
+  margin-top: 0;
+}
+.topic-body strong,
+.topic-body b {
+  font-weight: 700;
+}
+.topic-body a {
+  color: var(--color-mocha);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.topic-body hr {
+  border: 0;
+  border-top: 1px solid #e4e1df;
+  margin: 1.25rem 0;
+}
+.topic-body ul,
+.topic-body ol {
+  padding-left: 1.25rem;
+}
+.topic-body ul {
+  list-style: disc;
+}
+.topic-body ol {
+  list-style: decimal;
+}
+.topic-body li + li {
+  margin-top: 0.25rem;
+}
+.topic-body li > p {
+  margin: 0;
+}
+.topic-body img.inline-image--small {
+  width: 150px;
+  height: auto;
+  border-radius: 4px;
+}
+.topic-body .wifi-secret {
+  display: inline-block;
+  font-weight: 700;
+}
+.topic-body .wifi-secret[data-wifi] {
+  color: var(--color-muted);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Lazy YouTube player */
+.yt-lite {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+}
+.yt-lite button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+.yt-lite button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 28px no-repeat;
+}
+.yt-lite iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Topic deep-link highlight */
+@keyframes topic-flash {
+  0% {
+    box-shadow: 0 0 0 3px var(--color-teal);
+  }
+  100% {
+    box-shadow: var(--shadow-card);
+  }
+}
+.topic-flash {
+  animation: topic-flash 1.6s ease-out;
+}
+
+/* Bottom sheet */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-sheet-up {
+  animation: sheet-up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up,
+  .animate-fade-in,
+  .topic-flash {
+    animation: none;
+  }
+}
+
+/* Leaflet tweaks */
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+.mahoe-soft-tiles {
+  filter: saturate(0.35) brightness(1.06) contrast(0.92);
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
