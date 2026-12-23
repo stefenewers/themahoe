@@ -2,15 +2,12 @@ import Link from "next/link";
 import { Navigation } from "lucide-react";
 import { PageTransition } from "@/components/PageTransition";
 import { PageHeader } from "@/components/nav/PageHeader";
-import { HeroGallery } from "@/components/home/HeroGallery";
+import { HomeCover } from "@/components/home/HomeCover";
 import { StaticMap } from "@/components/home/StaticMap";
 import {
-  Amenities,
   BeforeYouTravel,
   ContactCard,
   Divider,
-  Highlights,
-  Hosts,
   SectionHeading,
   StayCard,
   WifiCard,
@@ -21,7 +18,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { Footer } from "@/components/Footer";
 import { btn, container } from "@/components/ui";
 import { directionsUrl, property, units, type Unit } from "@/config/property";
-import { heroPhotos } from "@/data/property-photos";
+import { coverPhoto } from "@/data/property-photos";
 import { UnitOnly } from "@/components/unit/UnitOnly";
 import { services } from "@/data/services";
 import {
@@ -55,7 +52,6 @@ export default function HomePage() {
   const wifiRef = findTopicByTitle("WiFi / Internet Details");
   const welcomeRef = findTopicByTitle("Welcome");
   const emergencyRef = findTopicByTitle("Emergency Services & Nearby Facilities");
-  const aboutCat = getCategory("about-the-accommodation");
   const places = featuredPlaces();
 
   return (
@@ -66,7 +62,7 @@ export default function HomePage() {
         <div className="flex flex-col lg:mx-auto lg:w-full lg:max-w-[1120px] lg:px-10">
           {unitList.map((u) => (
             <UnitOnly key={u} unit={u}>
-              <HeroGallery photos={heroPhotos(u)} />
+              <HomeCover photo={coverPhoto(u)} />
             </UnitOnly>
           ))}
           {/* Title (above the mosaic on desktop, below the carousel on phones) */}
@@ -74,9 +70,7 @@ export default function HomePage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[32px]">{property.name}</h1>
-                <p className="mt-1 text-[16px] text-ink/80">
-                  Entire apartment in {property.neighbourhood} · {property.building}
-                </p>
+                <p className="mt-1 text-[16px] text-ink/80">{property.address.full}</p>
               </div>
               <div className="hidden shrink-0 lg:block">
                 <ShareButton variant="pill" />
@@ -94,9 +88,6 @@ export default function HomePage() {
 
         <div className={`${container} lg:mt-2 lg:grid lg:grid-cols-[1fr_380px] lg:gap-20`}>
           <div className="min-w-0">
-            <Divider />
-            <Hosts />
-
             <div className="mt-8 lg:hidden">
               <StayCard guideHref={arrivalHref} />
             </div>
@@ -138,14 +129,6 @@ export default function HomePage() {
               </div>
             </section>
 
-            <Divider />
-            <section>
-              <SectionHeading title="What this place offers" />
-              <Highlights />
-              <div className="mt-8">
-                <Amenities href={aboutCat ? categoryHref(aboutCat) : "/info"} />
-              </div>
-            </section>
           </div>
 
           <aside className="hidden lg:block">

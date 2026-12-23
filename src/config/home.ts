@@ -49,17 +49,3 @@ export const roomGuides: Record<string, { label: string; topic: string }> = {
   rooftop: { label: "Pool & gym hours and rules", topic: "Pool / Gym / Yoga" },
   building: { label: "Getting into the building", topic: "Community Access & Security" },
 };
-
-/** "What this place offers": each amenity opens its guide topic. */
-export const amenityTopics: Record<string, string> = {
-  "Rooftop pool (shared)": "Pool / Gym / Yoga",
-  "Gym & walking trail": "Pool / Gym / Yoga",
-  "Fast Wi-Fi + Starlink backup": "WiFi / Internet Details",
-  "Air conditioning in every room": "Heating & Cooling",
-  "Washer & dryer in unit": "Laundry Appliances",
-  "Fully equipped kitchen": "Kitchen Equipment",
-  "Keurig coffee station": "Kitchen Equipment",
-  "Fire TVs in every room": "Television",
-  "Covered parking, space #2": "Parking",
-  "Gated building with security": "Community Access & Security",
-};

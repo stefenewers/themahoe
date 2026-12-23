@@ -2,30 +2,17 @@ import "server-only";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AirVent,
   ArrowRight,
-  Car,
   ChevronRight,
-  Coffee,
-  Dumbbell,
-  KeyRound,
   Lock,
   MessageCircle,
-  Mountain,
   Navigation,
   Phone,
   ShieldCheck,
-  Tv,
-  Utensils,
-  WashingMachine,
-  Waves,
   Wifi,
-  type LucideIcon,
 } from "lucide-react";
 import { directionsUrl, property } from "@/config/property";
 import { wifiCredentials, wifiGated } from "@/lib/tokens";
-import { amenityTopics } from "@/config/home";
-import { topicHrefByTitle } from "@/lib/guidebook";
 import { CopyButton } from "../CopyButton";
 import { btn, card, sectionTitle } from "../ui";
 
@@ -85,31 +72,7 @@ export function Hosts() {
   );
 }
 
-const highlights: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: KeyRound, title: "Self check-in with a door code", text: property.doorCodeNote },
-  {
-    icon: ShieldCheck,
-    title: "Secure, gated residence",
-    text: "Every guest checks in with security, who confirm the names you send us before you arrive.",
-  },
-  { icon: Mountain, title: "Rooftop pool with mountain views", text: "Shared pool, gym and walking trail facing the Blue Mountains." },
-];
 
-export function Highlights() {
-  return (
-    <ul className="space-y-6">
-      {highlights.map(({ icon: Icon, title, text }) => (
-        <li key={title} className="flex gap-5">
-          <Icon className="mt-0.5 size-7 shrink-0" strokeWidth={1.4} aria-hidden />
-          <div>
-            <p className="text-[16px] font-semibold">{title}</p>
-            <p className="mt-0.5 text-[14px] leading-relaxed text-muted">{text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function BeforeYouTravel({ href }: { href: string }) {
   return (
@@ -208,51 +171,7 @@ export function WifiCard({ detailsHref }: { detailsHref?: string }) {
   );
 }
 
-const amenities: { icon: LucideIcon; label: string }[] = [
-  { icon: Waves, label: "Rooftop pool (shared)" },
-  { icon: Dumbbell, label: "Gym & walking trail" },
-  { icon: Wifi, label: "Fast Wi-Fi + Starlink backup" },
-  { icon: AirVent, label: "Air conditioning in every room" },
-  { icon: WashingMachine, label: "Washer & dryer in unit" },
-  { icon: Utensils, label: "Fully equipped kitchen" },
-  { icon: Coffee, label: "Keurig coffee station" },
-  { icon: Tv, label: "Fire TVs in every room" },
-  { icon: Car, label: "Covered parking, space #2" },
-  { icon: ShieldCheck, label: "Gated building with security" },
-];
 
-export function Amenities({ href }: { href: string }) {
-  return (
-    <>
-      <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-        {amenities.map(({ icon: Icon, label }) => {
-          const topic = amenityTopics[label];
-          const inner = (
-            <>
-              <Icon className="size-6 shrink-0" strokeWidth={1.4} aria-hidden />
-              <span className="flex-1">{label}</span>
-              {topic && <ChevronRight className="size-4 shrink-0 text-faint" aria-hidden />}
-            </>
-          );
-          return (
-            <li key={label}>
-              {topic ? (
-                <Link href={topicHrefByTitle(topic)} className="group flex items-center gap-4 text-[16px] hover:underline hover:underline-offset-4">
-                  {inner}
-                </Link>
-              ) : (
-                <span className="flex items-center gap-4 text-[16px]">{inner}</span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      <Link href={href} className={`${btn.secondary} mt-6`}>
-        Everything about the apartment
-      </Link>
-    </>
-  );
-}
 
 export function ContactCard({ contactHref }: { contactHref: string }) {
   return (

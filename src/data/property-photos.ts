@@ -55,7 +55,8 @@ export function unitPhotos(unit: Unit): PropertyPhoto[] {
 }
 
 /** Lead photos: the listing's own first photos, in the same order. */
-export const heroPhotos = (unit: Unit) => unitPhotos(unit).slice(0, 10);
+/** Home cover: the listing's own first photo for that unit. */
+export const coverPhoto = (unit: Unit) => unitPhotos(unit)[0];
 
 /* ---------- Photo tour rooms (grouped from the captions) ---------- */
 

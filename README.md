@@ -73,7 +73,7 @@ All guide content is in **`src/data/guidebook.json`** (categories → subcategor
 - **Which photo goes where:** `src/data/property-photos.ts` sets the room groups, the category covers and the photos hidden per unit. `src/data/services.ts` sets the Extras images.
 - **Re-pull listing photos:** `npm run import:listing-photos` downloads both Airbnb listings' photos in listing order, with captions, into `public/images/listing/` and `src/data/listing-photos.json`. Run it after you change photos on Airbnb. The photo ids come from the captions, so if a caption changes, check that `property-photos.ts` and `services.ts` still build.
 - **Tabs:** `src/config/navigation.ts`.
-- **Home shortcuts:** `src/config/home.ts` sets the "In the apartment" tiles, which FAQ questions "Quick answers" shows (by their number in the FAQ topic), the photo tour's "how to use" links and the amenity links. Each one points at a guide topic by its exact title; the build fails if a title no longer exists.
+- **Home shortcuts:** `src/config/home.ts` sets the "In the apartment" tiles, which FAQ questions "Quick answers" shows (by their number in the FAQ topic) and the photo tour's "how to use" links. Each one points at a guide topic by its exact title; the build fails if a title no longer exists.
 
 ### Re-importing from Touch Stay (one-time migration tool)
 

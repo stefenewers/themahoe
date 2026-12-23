@@ -43,6 +43,16 @@ export interface Topic {
   place: Place | null;
   tags: string[];
   dynamic: "weather" | null;
+  /** Short how-to clip (muted, in public/videos/). */
+  video?: TopicVideo | null;
+}
+
+export interface TopicVideo {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  caption: string;
 }
 
 export interface Subcategory {
